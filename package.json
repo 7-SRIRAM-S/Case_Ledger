@@ -1,0 +1,18 @@
+{
+  "name": "case-ledger-crm",
+  "version": "2.0.0",
+  "description": "Case Ledger — Full-stack Legal Firm CRM with REST API, WebSocket, and single-page frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.2",
+    "ws": "^8.20.0"
+  },
+  "license": "MIT",
+  "keywords": [],
+  "author": "",
+  "type": "commonjs"
+}

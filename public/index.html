@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Ledger — Legal Firm CRM</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Skip to main content link (a11y) -->
+<a href="#content" class="skip-link" id="skip-link">Skip to main content</a>
+
+<!-- Screen-reader live region -->
+<div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Reading Mask -->
+<div id="reading-mask" class="reading-mask" aria-hidden="true">
+  <div class="reading-mask-top"></div>
+  <div class="reading-mask-bottom"></div>
+</div>
+
+<!-- Landing Page -->
+<div class="landing-page" id="landing-page">
+  <!-- Decorative shapes -->
+  <div class="landing-shape landing-shape-top"></div>
+  <div class="landing-shape landing-shape-bottom"></div>
+
+  <!-- Nav -->
+  <nav class="landing-nav">
+    <div class="landing-logo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v19"/><path d="M5 8l7-5 7 5"/><path d="M2 15l3-7 3 7a4.24 4.24 0 01-6 0z"/><path d="M16 15l3-7 3 7a4.24 4.24 0 01-6 0z"/></svg>
+      <span>Case Ledger</span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="landing-hero">
+    <div class="landing-hero-text">
+      <h1>Streamline Your<br>Legal Practice<br><span class="landing-accent">Management</span></h1>
+      <p class="landing-subtitle">Case Ledger enables smarter case management, client tracking, billing automation, and court scheduling — all in one powerful CRM.</p>
+
+      <!-- Login Form -->
+      <div class="landing-login" id="landing-login">
+        <div class="landing-login-header">
+          <h2>Sign In</h2>
+          <p>Enter your credentials to continue</p>
+        </div>
+        <div class="landing-login-field">
+          <label for="login-email">Email</label>
+          <div class="landing-login-input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+            <input type="email" id="login-email" placeholder="you@caseled.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="landing-login-field">
+          <label for="login-password">Password</label>
+          <div class="landing-login-input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+          </div>
+        </div>
+        <div class="landing-login-error" id="login-error"></div>
+        <button class="landing-cta landing-login-btn" id="login-btn" onclick="handleLogin()">
+          Sign In
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <p class="landing-login-hint">Demo: <strong>r.thorne@caseled.com</strong> / <strong>password</strong></p>
+      </div>
+    </div>
+    <div class="landing-hero-visual">
+      <!-- Floating dashboard preview card -->
+      <div class="landing-preview-card">
+        <div class="landing-preview-header">
+          <div class="landing-preview-dots"><span></span><span></span><span></span></div>
+          <span class="landing-preview-title">Dashboard</span>
+        </div>
+        <div class="landing-preview-body">
+          <div class="landing-preview-stat">
+            <span class="landing-preview-stat-icon" style="background:rgba(59,130,246,.2);color:#60A5FA;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2v11z"/></svg>
+            </span>
+            <div>
+              <div class="landing-preview-stat-label">Active Cases</div>
+              <div class="landing-preview-stat-value">127</div>
+            </div>
+          </div>
+          <div class="landing-preview-stat">
+            <span class="landing-preview-stat-icon" style="background:rgba(5,150,105,.2);color:#34d399;">
+            </span>
+            <div>
+              <div class="landing-preview-stat-label">Revenue</div>
+              <div class="landing-preview-stat-value">$284K</div>
+            </div>
+          </div>
+          <div class="landing-preview-stat">
+            <span class="landing-preview-stat-icon" style="background:rgba(217,119,6,.2);color:#fbbf24;">
+            </span>
+            <div>
+              <div class="landing-preview-stat-label">Court Dates</div>
+              <div class="landing-preview-stat-value">23</div>
+            </div>
+          </div>
+        </div>
+        <div class="landing-preview-bar">
+          <div class="landing-preview-bar-fill" style="width:72%;"></div>
+        </div>
+        <div class="landing-preview-bar-label">Collection Rate: 72%</div>
+      </div>
+
+      <!-- Floating payment chip -->
+      <div class="landing-chip landing-chip-payment">
+        <span class="landing-chip-icon" style="background:rgba(5,150,105,.2);color:#34d399;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <div>
+          <div class="landing-chip-label">Payment received from <strong>Cooper</strong></div>
+          <div class="landing-chip-value">$3,150</div>
+        </div>
+      </div>
+
+      <!-- Workflow steps -->
+      <div class="landing-workflow-steps">
+        <div class="landing-step">
+          <div class="landing-step-icon" style="background:rgba(59,130,246,.2);color:#60A5FA;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2v11z"/></svg>
+          </div>
+          <span>Create Cases</span>
+        </div>
+        <div class="landing-step-line"></div>
+        <div class="landing-step">
+          <div class="landing-step-icon" style="background:rgba(37,99,235,.2);color:#60a5fa;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <span>Track Clients</span>
+        </div>
+        <div class="landing-step-line"></div>
+        <div class="landing-step">
+          <div class="landing-step-icon" style="background:rgba(5,150,105,.2);color:#34d399;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <span>Bill & Collect</span>
+        </div>
+        <div class="landing-step-line"></div>
+        <div class="landing-step">
+          <div class="landing-step-icon" style="background:rgba(217,119,6,.2);color:#fbbf24;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <span>Court Ready</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof bar -->
+  <section class="landing-proof">
+    <div class="landing-proof-logos">
+      <div class="landing-proof-badge" style="background:#3B82F6;color:#fff;">CL</div>
+      <div class="landing-proof-badge" style="background:#059669;color:#fff;">LF</div>
+      <div class="landing-proof-badge" style="background:#d97706;color:#fff;">PA</div>
+    </div>
+    <div class="landing-proof-text">
+      <strong>2,400+</strong> Legal Professionals Trust Case Ledger
+    </div>
+  </section>
+</div>
+
+<!-- App Root -->
+<div class="app-root" id="app-root" style="display:none;">
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+    <div class="sidebar-header">
+      <h1><svg class="cl-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v19"/><path d="M5 8l7-5 7 5"/><path d="M2 15l3-7 3 7a4.24 4.24 0 01-6 0z"/><path d="M16 15l3-7 3 7a4.24 4.24 0 01-6 0z"/></svg> <span data-i18n="appName">Case Ledger</span></h1>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="nav-section" data-i18n="navMain">Main</div>
+      <button class="nav-item active" data-route="dashboard" role="link" aria-current="page" aria-label="Dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span data-i18n="navDashboard">Dashboard</span>
+      </button>
+
+      <div class="nav-section" data-i18n="navCaseManagement">Case Management</div>
+      <button class="nav-item" data-route="cases" role="link" aria-label="Cases">
+        <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2v11z"/></svg>
+        <span data-i18n="navCases">Cases</span>
+      </button>
+      <button class="nav-item" data-route="clients" role="link" aria-label="Clients">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <span data-i18n="navClients">Clients</span>
+      </button>
+      <div class="nav-section" data-i18n="navSystem">System</div>
+      <button class="nav-item" data-route="settings" role="link" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span data-i18n="navSettings">Settings</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <span data-i18n="version">v2.0</span> &middot; Case Ledger CRM
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <div class="main-area">
+    <!-- Topbar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-start">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div>
+          <div class="topbar-title" id="page-title" data-i18n="navDashboard">Dashboard</div>
+          <div class="topbar-breadcrumb" id="page-breadcrumb"></div>
+        </div>
+      </div>
+      <div class="topbar-end">
+        <div class="search-box" role="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="global-search" placeholder="Search..." aria-label="Global search" data-i18n-placeholder="searchPlaceholder">
+          <span class="kbd-hint" aria-hidden="true">⌘K</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="cl-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button>
+        <div class="topbar-avatar-wrap" id="avatar-wrap">
+          <button class="topbar-avatar" id="topbar-avatar" aria-label="Account menu" aria-haspopup="true" aria-expanded="false">
+            <span class="topbar-avatar-initials" id="avatar-initials"></span>
+            <span class="topbar-avatar-dot" id="ws-status" title="Disconnected" role="status" aria-label="WebSocket disconnected"></span>
+          </button>
+          <div class="avatar-dropdown" id="avatar-dropdown" role="menu" aria-label="Account menu">
+            <div class="avatar-dropdown-header">
+              <div class="avatar-dropdown-avatar" id="dropdown-avatar-initials"></div>
+              <div class="avatar-dropdown-info">
+                <div class="avatar-dropdown-name" id="dropdown-user-name"></div>
+                <div class="avatar-dropdown-email" id="dropdown-user-email"></div>
+              </div>
+            </div>
+            <div class="avatar-dropdown-divider"></div>
+            <button class="avatar-dropdown-item avatar-dropdown-signout" id="btn-signout" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content-area" id="content" role="main" aria-live="polite">
+      <!-- Dynamic content rendered here by router -->
+    </main>
+  </div>
+</div>
+
+<!-- Bottom Nav (mobile) -->
+<nav class="bottom-nav" id="bottom-nav" role="navigation" aria-label="Mobile navigation">
+  <div class="bottom-nav-inner">
+    <button class="bottom-nav-item active" data-route="dashboard" aria-label="Dashboard">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bottom-nav-item" data-route="cases" aria-label="Cases">
+      <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2v11z"/></svg>
+      <span>Cases</span>
+    </button>
+    <button class="bottom-nav-item" data-route="clients" aria-label="Clients">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      <span>Clients</span>
+    </button>
+    <button class="bottom-nav-item" data-route="settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      <span>More</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 id="modal-title">Modal</h3>
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<!-- Confirm Dialog -->
+<div class="confirm-overlay" id="confirm-overlay" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
+  <div class="confirm-box">
+    <div class="confirm-title" id="confirm-title">Are you sure?</div>
+    <div class="confirm-msg" id="confirm-msg">This action cannot be undone.</div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+      <button class="btn btn-danger" id="confirm-ok">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container" aria-live="assertive"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   INTERNATIONALIZATION (i18n)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const locales = {
+  en: {
+    appName: 'Case Ledger',
+    appSubtitle: 'Legal Firm CRM',
+    navMain: 'Main',
+    navDashboard: 'Dashboard',
+    navCaseManagement: 'Case Management',
+    navCases: 'Cases',
+    navClients: 'Clients',
+    navSystem: 'System',
+    navSettings: 'Settings',
+    searchPlaceholder: 'Search cases, clients, docs...',
+    version: 'v2.0',
+    loading: 'Loading...',
+    noResults: 'No results found',
+    confirmDelete: 'Are you sure?',
+    confirmDeleteMsg: 'This record will be permanently deleted. This action cannot be undone.',
+    cancel: 'Cancel',
+    delete: 'Delete',
+    save: 'Save',
+    create: 'Create',
+    edit: 'Edit',
+    close: 'Close',
+    back: 'Back',
+    retry: 'Retry',
+    errorTitle: 'Something went wrong',
+    errorMsg: 'Failed to load data. Please check your connection and try again.',
+    addCase: 'Add Case', addClient: 'Add Client', addAttorney: 'Add Attorney',
+    addCourtDate: 'Add Court Date', addBilling: 'Add Time Entry',
+    success: 'Success', created: 'created successfully', updated: 'updated successfully', deleted: 'deleted successfully',
+    revenueAndBilling: 'Revenue & Billing', caseloadAnalysis: 'Caseload Analysis',
+    attorneyPerformance: 'Attorney Performance',
+    accountsAging: 'Accounts Aging', totalRevenue: 'Total Revenue', collected: 'Collected',
+    outstanding: 'Outstanding', overdue: 'Overdue', totalHours: 'Total Hours',
+    totalCases: 'Total Cases', active: 'Active', pending: 'Pending', closed: 'Closed',
+    onHold: 'On Hold', completionRate: 'Completion Rate',
+    settingsGeneral: 'General', settingsDisplay: 'Display', settingsAccessibility: 'Accessibility',
+    settingsAbout: 'About',
+    theme: 'Theme', lightMode: 'Light', darkMode: 'Dark',
+    dataManagement: 'Data Management', keyboardShortcuts: 'Keyboard Shortcuts',
+    fontSize: 'Font Size', fontFamily: 'Font Family', letterSpacing: 'Letter Spacing',
+    lineHeight: 'Line Height', zoom: 'Zoom', saveSettings: 'Save Display Settings',
+    resetDefaults: 'Reset to Defaults', highContrast: 'High Contrast Mode',
+    readingMask: 'Reading Mask', skipToContent: 'Skip to main content',
+    printPage: 'Print', exportData: 'Export',
+    all: 'All', status: 'Status', priority: 'Priority', filter: 'Filter',
+    sort: 'Sort', actions: 'Actions', details: 'Details', overview: 'Overview',
+  }
+};
+
+let currentLang = 'en';
+
+function t(key) { return locales.en[key] || key; }
+
+function applyI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    el.setAttribute('aria-label', t(el.dataset.i18nAria));
+  });
+  document.documentElement.dir = 'ltr';
+  document.documentElement.lang = 'en';
+  const skipLink = document.getElementById('skip-link');
+  if (skipLink) skipLink.textContent = t('skipToContent');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACCESSIBILITY — DISPLAY SETTINGS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const displayDefaults = { fontSize: 16, fontFamily: 'system', letterSpacing: 'normal', lineHeight: 'normal', zoom: 100, highContrast: false, readingMask: false };
+
+function loadDisplaySettings() {
+  const saved = JSON.parse(localStorage.getItem('cl_display') || 'null') || displayDefaults;
+  applyDisplaySettings(saved);
+  return saved;
+}
+
+function saveDisplaySettings(settings) {
+  localStorage.setItem('cl_display', JSON.stringify(settings));
+  applyDisplaySettings(settings);
+}
+
+function applyDisplaySettings(s) {
+  const root = document.documentElement;
+  root.style.setProperty('--user-font-size', s.fontSize + 'px');
+
+  const fonts = {
+    system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    dyslexic: "'OpenDyslexic', sans-serif",
+    atkinson: "'Atkinson Hyperlegible', sans-serif",
+    mono: "'SF Mono', 'Fira Code', Consolas, monospace"
+  };
+  root.style.setProperty('--user-font', fonts[s.fontFamily] || fonts.system);
+
+  const spacing = { normal: '0px', wide: '0.5px', extrawide: '1px' };
+  root.style.setProperty('--user-letter-spacing', spacing[s.letterSpacing] || '0px');
+
+  const lh = { compact: '1.3', normal: '1.5', relaxed: '1.8' };
+  root.style.setProperty('--user-line-height', lh[s.lineHeight] || '1.5');
+
+  root.style.setProperty('--user-zoom', (s.zoom / 100));
+  root.dataset.highContrast = s.highContrast ? 'true' : 'false';
+
+  // Reading mask
+  const mask = document.getElementById('reading-mask');
+  if (s.readingMask) mask.classList.add('active');
+  else mask.classList.remove('active');
+}
+
+let _displaySettings = loadDisplaySettings();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   READING MASK
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+document.addEventListener('mousemove', (e) => {
+  const mask = document.getElementById('reading-mask');
+  if (!mask.classList.contains('active')) return;
+  const bandH = 120;
+  const top = Math.max(0, e.clientY - bandH / 2);
+  const bottom = Math.max(0, window.innerHeight - e.clientY - bandH / 2);
+  mask.querySelector('.reading-mask-top').style.height = top + 'px';
+  mask.querySelector('.reading-mask-bottom').style.height = bottom + 'px';
+});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THEME (LIGHT / DARK)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+function loadTheme() {
+  const theme = localStorage.getItem('cl_theme') || 'dark';
+  document.documentElement.dataset.theme = theme;
+  updateThemeIcon(theme);
+}
+
+function toggleTheme() {
+  const current = document.documentElement.dataset.theme;
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('cl_theme', next);
+  updateThemeIcon(next);
+}
+
+function updateThemeIcon(theme) {
+  document.getElementById('theme-toggle').innerHTML = theme === 'dark' ? icon('sun',18) : icon('moon',18);
+}
+
+document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   WEBSOCKET
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+let ws = null;
+let wsRetryTimer = null;
+
+function connectWS() {
+  const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  ws = new WebSocket(`${protocol}//${location.host}`);
+
+  ws.onopen = () => {
+    const dot = document.getElementById('ws-status');
+    dot.classList.add('connected');
+    dot.title = 'Connected';
+    dot.setAttribute('aria-label', 'WebSocket connected');
+  };
+
+  ws.onclose = () => {
+    const dot = document.getElementById('ws-status');
+    dot.classList.remove('connected');
+    dot.title = 'Disconnected';
+    dot.setAttribute('aria-label', 'WebSocket disconnected');
+    wsRetryTimer = setTimeout(connectWS, 3000);
+  };
+
+  ws.onerror = () => ws.close();
+
+  ws.onmessage = (e) => {
+    try {
+      const msg = JSON.parse(e.data);
+      if (msg.type === 'connected') return;
+      // Show live update toast
+      const label = msg.type.replace(/_/g, ' ');
+      showToast(`Live: ${label}`, 'info');
+      announce(`Data updated: ${label}`);
+      // Re-render current view
+      loadCurrentRoute();
+    } catch (_) {}
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   API HELPER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+async function api(endpoint, method = 'GET', body = null) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(`/api/${endpoint}`, opts);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || `HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TOAST NOTIFICATIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+function showToast(message, type = 'info', duration = 4000) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.textContent = message;
+  toast.setAttribute('role', 'alert');
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.animation = 'toastOut 0.3s ease forwards';
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MODAL SYSTEM
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+let _modalSaveCallback = null;
+
+function openModal(title, bodyHTML, onSave, saveLabel) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = bodyHTML;
+  const footer = document.getElementById('modal-footer');
+  footer.innerHTML = `
+    <button class="btn btn-ghost" id="modal-cancel-btn">${t('cancel')}</button>
+    <button class="btn btn-primary" id="modal-save-btn">${saveLabel || t('save')}</button>
+  `;
+  document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+  document.getElementById('modal-save-btn').addEventListener('click', () => {
+    if (onSave) onSave();
+  });
+  _modalSaveCallback = onSave;
+  document.getElementById('modal-overlay').classList.add('active');
+  document.getElementById('modal-overlay').setAttribute('aria-hidden', 'false');
+  // Enhance all selects in modal body
+  initCustomDropdowns(document.getElementById('modal-body'));
+  // Focus first input
+  setTimeout(() => {
+    const first = document.querySelector('#modal-body input, #modal-body .om-dropdown-trigger, #modal-body textarea');
+    if (first) first.focus();
+  }, 100);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('active');
+  document.getElementById('modal-overlay').setAttribute('aria-hidden', 'true');
+  _modalSaveCallback = null;
+}
+
+document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+document.getElementById('modal-overlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONFIRM DIALOG
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+function confirmDialog(title, message, onConfirm, confirmLabel) {
+  document.getElementById('confirm-title').textContent = title || t('confirmDelete');
+  document.getElementById('confirm-msg').textContent = message || t('confirmDeleteMsg');
+  document.getElementById('confirm-ok').textContent = confirmLabel || t('delete');
+  const overlay = document.getElementById('confirm-overlay');
+  overlay.classList.add('active');
+
+  const cleanup = () => {
+    overlay.classList.remove('active');
+    document.getElementById('confirm-ok').removeEventListener('click', handleOk);
+    document.getElementById('confirm-cancel').removeEventListener('click', handleCancel);
+  };
+  const handleOk = () => { cleanup(); onConfirm(); };
+  const handleCancel = () => { cleanup(); };
+
+  document.getElementById('confirm-ok').addEventListener('click', handleOk);
+  document.getElementById('confirm-cancel').addEventListener('click', handleCancel);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCREEN READER ANNOUNCEMENTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+function announce(text) {
+  const el = document.getElementById('sr-announcer');
+  el.textContent = '';
+  setTimeout(() => { el.textContent = text; }, 100);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITY FUNCTIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+function $(id) { return document.getElementById(id); }
+function v(id) { return document.getElementById(id)?.value ?? ''; }
+function truncate(str, len) { return str && str.length > len ? str.slice(0, len) + '…' : (str || ''); }
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function initials(first, last) { return ((first?.[0] || '') + (last?.[0] || '')).toUpperCase(); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CUSTOM DROPDOWN — replaces all native <select> elements
+   ═══════════════════════════════════════════════════════════════════════════ */
+function initCustomDropdowns(container) {
+  if (!container) container = document;
+  container.querySelectorAll('select:not([data-cd-init])').forEach(sel => {
+    sel.setAttribute('data-cd-init', '1');
+
+    // Build wrapper
+    const wrapper = document.createElement('div');
+    wrapper.className = 'om-dropdown';
+    if (sel.id) wrapper.dataset.for = sel.id;
+    sel.parentNode.insertBefore(wrapper, sel);
+    wrapper.appendChild(sel);
+
+    const options = Array.from(sel.options);
+    const selIdx = Math.max(0, sel.selectedIndex);
+    const selText = options[selIdx] ? options[selIdx].text : '';
+
+    // Trigger button
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'om-dropdown-trigger';
+    if (sel.style.cssText) trigger.style.cssText = sel.style.cssText;
+    trigger.innerHTML = `<span class="om-dropdown-text">${escHtml(selText)}</span>`
+      + `<svg class="om-dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+    wrapper.appendChild(trigger);
+
+    // Menu — appended to body so CSS transforms on ancestors don't break fixed positioning
+    const menu = document.createElement('div');
+    menu.className = 'om-dropdown-menu';
+    menu.style.display = 'none';
+    document.body.appendChild(menu);
+
+    let focusedIdx = selIdx;
+
+    options.forEach((opt, i) => {
+      const item = document.createElement('div');
+      item.className = 'om-dropdown-option' + (i === selIdx ? ' selected' : '');
+      item.dataset.value = opt.value;
+      item.dataset.idx = i;
+      item.textContent = opt.text;
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectOption(i);
+        closeDropdown();
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      menu.appendChild(item);
+    });
+
+    function selectOption(idx) {
+      sel.selectedIndex = idx;
+      trigger.querySelector('.om-dropdown-text').textContent = options[idx].text;
+      menu.querySelectorAll('.om-dropdown-option').forEach(o => o.classList.remove('selected'));
+      const target = menu.children[idx];
+      if (target) target.classList.add('selected');
+      focusedIdx = idx;
+    }
+
+    function openDropdown() {
+      // Close any other open dropdown
+      document.querySelectorAll('.om-dropdown-menu.open').forEach(m => { m.classList.remove('open'); m.style.display = 'none'; });
+      document.querySelectorAll('.om-dropdown.open').forEach(d => d.classList.remove('open', 'open-up'));
+      // Position the menu relative to trigger
+      const rect = trigger.getBoundingClientRect();
+      menu.style.left = rect.left + 'px';
+      menu.style.minWidth = rect.width + 'px';
+      menu.style.display = '';
+      const spaceBelow = window.innerHeight - rect.bottom;
+      if (spaceBelow < 260 && rect.top > spaceBelow) {
+        menu.style.top = 'auto';
+        menu.style.bottom = (window.innerHeight - rect.top + 4) + 'px';
+      } else {
+        menu.style.top = (rect.bottom + 4) + 'px';
+        menu.style.bottom = 'auto';
+      }
+      menu.classList.add('open');
+      wrapper.classList.add('open');
+      // Scroll selected into view
+      const selItem = menu.querySelector('.om-dropdown-option.selected');
+      if (selItem) selItem.scrollIntoView({ block: 'nearest' });
+      // Clear focus highlights
+      menu.querySelectorAll('.om-dropdown-option.focused').forEach(o => o.classList.remove('focused'));
+      focusedIdx = sel.selectedIndex;
+    }
+
+    function closeDropdown() {
+      menu.classList.remove('open');
+      menu.style.display = 'none';
+      wrapper.classList.remove('open', 'open-up');
+      menu.querySelectorAll('.om-dropdown-option.focused').forEach(o => o.classList.remove('focused'));
+    }
+
+    // Store close function on wrapper for global close
+    wrapper._cdClose = closeDropdown;
+
+    // Toggle
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (menu.classList.contains('open')) closeDropdown();
+      else openDropdown();
+    });
+
+    // Keyboard
+    trigger.addEventListener('keydown', (e) => {
+      const items = Array.from(menu.querySelectorAll('.om-dropdown-option'));
+      if (e.key === 'Escape') { closeDropdown(); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!menu.classList.contains('open')) openDropdown();
+        items[focusedIdx]?.classList.remove('focused');
+        if (e.key === 'ArrowDown') focusedIdx = focusedIdx < items.length - 1 ? focusedIdx + 1 : 0;
+        else focusedIdx = focusedIdx > 0 ? focusedIdx - 1 : items.length - 1;
+        items[focusedIdx]?.classList.add('focused');
+        items[focusedIdx]?.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (menu.classList.contains('open')) {
+          selectOption(focusedIdx);
+          closeDropdown();
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        } else {
+          openDropdown();
+        }
+        return;
+      }
+      // Type-ahead: jump to first option starting with typed character
+      if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+        const ch = e.key.toLowerCase();
+        const idx = items.findIndex((it, ii) => ii > focusedIdx && it.textContent.toLowerCase().startsWith(ch));
+        const found = idx !== -1 ? idx : items.findIndex(it => it.textContent.toLowerCase().startsWith(ch));
+        if (found !== -1) {
+          items[focusedIdx]?.classList.remove('focused');
+          focusedIdx = found;
+          items[focusedIdx].classList.add('focused');
+          items[focusedIdx].scrollIntoView({ block: 'nearest' });
+          if (!menu.classList.contains('open')) {
+            selectOption(focusedIdx);
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+      }
+    });
+  });
+}
+
+// Global: close all custom dropdowns on outside click
+document.addEventListener('click', () => {
+  document.querySelectorAll('.om-dropdown-menu.open').forEach(m => { m.classList.remove('open'); m.style.display = 'none'; });
+  document.querySelectorAll('.om-dropdown.open').forEach(d => d.classList.remove('open', 'open-up'));
+});
+// Close custom dropdowns on scroll (fixed-position menus don't follow scroll)
+document.addEventListener('scroll', () => {
+  document.querySelectorAll('.om-dropdown-menu.open').forEach(m => { m.classList.remove('open'); m.style.display = 'none'; });
+  document.querySelectorAll('.om-dropdown.open').forEach(d => d.classList.remove('open', 'open-up'));
+}, true);
+
+function fmtDate(d) {
+  if (!d) return '—';
+  try { return new Intl.DateTimeFormat(currentLang, { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(d)); }
+  catch (_) { return d; }
+}
+function fmtDateTime(d) {
+  if (!d) return '—';
+  try { return new Intl.DateTimeFormat(currentLang, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(d)); }
+  catch (_) { return d; }
+}
+function fmtCurrency(n) {
+  try { return new Intl.NumberFormat(currentLang, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n); }
+  catch (_) { return '$' + Number(n).toLocaleString(); }
+}
+function fmtNumber(n) {
+  try { return new Intl.NumberFormat(currentLang).format(n); }
+  catch (_) { return String(n); }
+}
+
+function badgeClass(status) {
+  if (!status) return 'badge';
+  const cls = status.toLowerCase().replace(/\s+/g, '-');
+  return `badge badge-${cls}`;
+}
+
+function fileSize(bytes) {
+  if (!bytes) return '—';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+// Render helpers
+
+/* ── Scroll-triggered entrance animations ── */
+const _animObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('animate-visible');
+      _animObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+function observeAnimations(parent) {
+  if (!parent) return;
+  parent.querySelectorAll('.anim-on-scroll').forEach(el => _animObserver.observe(el));
+}
+
+function staggerCards(parentEl, selector = '.card', baseDelay = 80) {
+  if (!parentEl) return;
+  parentEl.querySelectorAll(selector).forEach((card, i) => {
+    card.style.animationDelay = `${i * baseDelay}ms`;
+    card.classList.add('anim-on-scroll');
+    _animObserver.observe(card);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SVG ICON SYSTEM — Consistent line-art icons (Feather-style, stroke-based)
+   Usage: icon('name')  or  icon('name', 20)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const _iconPaths = {
+  // Navigation
+  dashboard:    '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  folder:       '<path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/>',
+  users:        '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>',
+  user:         '<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  calendar:     '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  dollar:       '<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>',
+  document:     '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/>',
+  tasks:        '<polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>',
+  edit:         '<path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+  'bar-chart':  '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+  settings:     '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>',
+
+  // Actions
+  'edit-pen':   '<path d="M17 3a2.828 2.828 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
+  trash:        '<polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>',
+  check:        '<polyline points="20,6 9,17 4,12"/>',
+  'check-circle': '<path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/>',
+  x:            '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+
+  // UI
+  search:       '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  menu:         '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+  sun:          '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
+  moon:         '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>',
+  warning:      '<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  info:         '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+  lock:         '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>',
+
+  // Content-specific
+  clock:        '<circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>',
+  'map-pin':    '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>',
+  scales:       '<path d="M12 3v19"/><path d="M5 8l7-5 7 5"/><path d="M2 15l3-7 3 7a4.24 4.24 0 01-6 0z"/><path d="M16 15l3-7 3 7a4.24 4.24 0 01-6 0z"/>',
+  clipboard:    '<path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/>',
+  mic:          '<path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>',
+  handshake:    '<path d="M20 17l-2.5-2.5M2 7l4 4m0 0l6-2 6 6-4 4-6-6z"/><path d="M15 4l2 2m-8 10l-2 2"/>',
+  bell:         '<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>',
+  'pie-chart':  '<path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/>',
+  'credit-card':'<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
+  monitor:      '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+  accessibility:'<circle cx="12" cy="4" r="2"/><path d="M12 8v8"/><path d="M8 10l4 2 4-2"/><path d="M9 20l3-4 3 4"/>',
+  globe:        '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z"/>',
+  'file-text':  '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>',
+  'money-bag':  '<path d="M12 2C9 2 6 5 6 9c0 5 6 13 6 13s6-8 6-13c0-4-3-7-6-7z"/><circle cx="12" cy="9" r="2.5"/>',
+  grid:         '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+  table:        '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/>'
+};
+
+function icon(name, size) {
+  const s = size || 16;
+  const paths = _iconPaths[name];
+  if (!paths) return '';
+  return `<svg class="cl-icon" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+}
+
+function renderLoading() {
+  return `<div class="loading-state"><div class="spinner lg"></div><div>${t('loading')}</div></div>`;
+}
+
+function renderError(msg, retryFn) {
+  const retryId = 'retry-' + Date.now();
+  setTimeout(() => {
+    const btn = document.getElementById(retryId);
+    if (btn && retryFn) btn.addEventListener('click', retryFn);
+  }, 0);
+  return `<div class="error-state">
+    <div class="error-icon">${icon('warning',32)}</div>
+    <div class="error-title">${t('errorTitle')}</div>
+    <div class="error-msg">${escHtml(msg || t('errorMsg'))}</div>
+    <button class="btn btn-primary" id="${retryId}">${t('retry')}</button>
+  </div>`;
+}
+
+function renderEmpty(emptyIcon, title, msg, actionLabel, actionFn) {
+  const actionId = 'empty-action-' + Date.now();
+  setTimeout(() => {
+    const btn = document.getElementById(actionId);
+    if (btn && actionFn) btn.addEventListener('click', actionFn);
+  }, 0);
+  return `<div class="empty-state">
+    <div class="empty-icon">${emptyIcon || icon('folder',40)}</div>
+    <div class="empty-title">${title || t('noResults')}</div>
+    ${msg ? `<div class="empty-msg">${msg}</div>` : ''}
+    ${actionLabel ? `<button class="btn btn-primary" id="${actionId}">${actionLabel}</button>` : ''}
+  </div>`;
+}
+
+function renderSkeletonRows(count = 5) {
+  return Array(count).fill(0).map(() => `<div class="skeleton skeleton-row" style="margin:2px 0;"></div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LOOKUP CACHES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const cache = { clients: [], attorneys: [], cases: [] };
+
+async function refreshLookups() {
+  try {
+    const [cl, at, cs] = await Promise.all([api('clients?limit=100'), api('attorneys?limit=100'), api('cases?limit=100')]);
+    cache.clients = cl.data;
+    cache.attorneys = at.data;
+    cache.cases = cs.data;
+  } catch (_) {}
+}
+
+function clientName(id) { const c = cache.clients.find(x => x.id === id); return c ? `${c.firstName} ${c.lastName}` : id || '—'; }
+function attorneyName(id) { const a = cache.attorneys.find(x => x.id === id); return a ? `${a.firstName} ${a.lastName}` : id || '—'; }
+function caseTitle(id) { const c = cache.cases.find(x => x.id === id); return c ? c.caseNumber || c.title : id || '—'; }
+function caseTitleFull(id) { const c = cache.cases.find(x => x.id === id); return c ? `${c.caseNumber} — ${c.title}` : id || '—'; }
+
+function clientOptions(selectedId) {
+  return cache.clients.map(c => `<option value="${c.id}" ${c.id===selectedId?'selected':''}>${c.firstName} ${c.lastName}${c.company ? ' ('+c.company+')' : ''}</option>`).join('');
+}
+function attorneyOptions(selectedId) {
+  return cache.attorneys.map(a => `<option value="${a.id}" ${a.id===selectedId?'selected':''}>${a.firstName} ${a.lastName}</option>`).join('');
+}
+function caseOptions(selectedId) {
+  return cache.cases.map(c => `<option value="${c.id}" ${c.id===selectedId?'selected':''}>${c.caseNumber} — ${truncate(c.title,30)}</option>`).join('');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FORM VALIDATION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+function validateForm(rules) {
+  let valid = true;
+  document.querySelectorAll('#modal-body .field-error').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('#modal-body .error').forEach(el => el.classList.remove('error'));
+
+  for (const [fieldId, rule] of Object.entries(rules)) {
+    const el = document.getElementById(fieldId);
+    if (!el) continue;
+    const val = el.value.trim();
+    let msg = '';
+
+    if (rule.required && !val) msg = rule.label + ' is required';
+    else if (rule.minLength && val.length < rule.minLength) msg = `Min ${rule.minLength} characters`;
+    else if (rule.pattern && !rule.pattern.test(val)) msg = rule.patternMsg || 'Invalid format';
+
+    if (msg) {
+      valid = false;
+      el.classList.add('error');
+      // If this is a custom-dropdown-wrapped select, also mark the wrapper
+      const ddWrap = el.closest('.om-dropdown');
+      if (ddWrap) ddWrap.classList.add('error');
+      const errEl = el.parentElement.closest('.form-group')?.querySelector('.field-error')
+                 || el.parentElement.querySelector('.field-error');
+      if (errEl) { errEl.textContent = msg; errEl.classList.add('show'); }
+    }
+  }
+  return valid;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HASH ROUTER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const routeTitles = {
+  dashboard: 'navDashboard',
+  cases: 'navCases',
+  clients: 'navClients',
+  settings: 'navSettings'
+};
+
+function parseHash() {
+  const hash = location.hash.replace(/^#\/?/, '');
+  if (!hash) return { route: 'dashboard', id: null, sub: null };
+  const parts = hash.split('/');
+  return { route: parts[0], id: parts[1] || null, sub: parts[2] || null };
+}
+
+function navigate(route, id, sub) {
+  let hash = `#/${route}`;
+  if (id) hash += `/${id}`;
+  if (sub) hash += `/${sub}`;
+  location.hash = hash;
+}
+
+async function loadCurrentRoute() {
+  const { route, id, sub } = parseHash();
+  const content = $('content');
+
+  // Update sidebar active state
+  document.querySelectorAll('.nav-item').forEach(n => {
+    const r = n.dataset.route;
+    const isActive = r === route || (route === 'settings' && r === 'settings');
+    n.classList.toggle('active', isActive);
+    n.setAttribute('aria-current', isActive ? 'page' : 'false');
+  });
+
+  // Update bottom nav
+  document.querySelectorAll('.bottom-nav-item').forEach(n => {
+    n.classList.toggle('active', n.dataset.route === route);
+  });
+
+  // Update page title
+  const titleKey = routeTitles[route] || route;
+  const pageTitle = t(titleKey);
+  $('page-title').textContent = pageTitle;
+  document.title = `${pageTitle} — Case Ledger`;
+
+  // Breadcrumb
+  const bc = $('page-breadcrumb');
+  if (id) {
+    bc.innerHTML = `<a href="#/${route}" style="color:var(--clr-text-muted)">${pageTitle}</a> <span>›</span> <span>${id}</span>`;
+  } else {
+    bc.innerHTML = '';
+  }
+
+  // Close mobile sidebar
+  $('sidebar').classList.remove('open');
+  $('sidebar-overlay').classList.remove('active');
+
+  // Announce to screen reader
+  announce(`Navigated to ${pageTitle}`);
+
+  // Show loading
+  content.style.opacity = '0';
+  content.style.transform = 'translateY(8px)';
+  content.innerHTML = renderLoading();
+  // Fade in after short delay
+  requestAnimationFrame(() => {
+    content.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+    content.style.opacity = '1';
+    content.style.transform = 'translateY(0)';
+  });
+
+  try {
+    // Route to page renderer
+    switch (route) {
+      case 'dashboard': await renderDashboard(content); break;
+      case 'cases': id ? await renderCaseDetail(content, id) : await renderCases(content); break;
+      case 'clients': id ? await renderClientDetail(content, id) : await renderClients(content); break;
+      case 'settings': await renderSettings(content, id || 'general'); break;
+      default:
+        content.innerHTML = renderEmpty(icon('search',40), 'Page Not Found', `The route "${route}" does not exist.`, 'Go to Dashboard', () => navigate('dashboard'));
+    }
+  } catch (err) {
+    content.innerHTML = renderError(err.message, loadCurrentRoute);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SIDEBAR & NAVIGATION EVENT WIRING
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+// Sidebar nav clicks
+document.querySelectorAll('.nav-item[data-route]').forEach(item => {
+  item.addEventListener('click', () => navigate(item.dataset.route));
+});
+
+// Bottom nav clicks
+document.querySelectorAll('.bottom-nav-item[data-route]').forEach(item => {
+  item.addEventListener('click', () => navigate(item.dataset.route));
+});
+
+// Mobile menu toggle
+$('menu-toggle').addEventListener('click', () => {
+  $('sidebar').classList.toggle('open');
+  $('sidebar-overlay').classList.toggle('active');
+});
+$('sidebar-overlay').addEventListener('click', () => {
+  $('sidebar').classList.remove('open');
+  $('sidebar-overlay').classList.remove('active');
+});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GLOBAL SEARCH
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+let _searchTimer;
+$('global-search').addEventListener('input', (e) => {
+  clearTimeout(_searchTimer);
+  _searchTimer = setTimeout(async () => {
+    const q = e.target.value.trim();
+    if (q.length < 2) { loadCurrentRoute(); return; }
+    try {
+      const res = await api(`search?q=${encodeURIComponent(q)}`);
+      renderSearchResults(res.results);
+    } catch (_) {}
+  }, 300);
+});
+
+function renderSearchResults(results) {
+  const content = $('content');
+  $('page-title').textContent = `Search Results (${results.length})`;
+  if (!results.length) {
+    content.innerHTML = renderEmpty(icon('search',40), t('noResults'), 'Try a different search term.');
+    return;
+  }
+  content.innerHTML = `
+    <div class="card"><div class="card-body flush"><div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Type</th><th>Match</th><th>Status</th></tr></thead>
+        <tbody>${results.map(r => {
+          const entityRoute = r.entity === 'courtDates' ? 'court-dates' : r.entity;
+          const clickable = ['cases','clients','attorneys'].includes(r.entity);
+          return `<tr class="${clickable ? 'clickable' : ''}" ${clickable ? `onclick="navigate('${entityRoute}','${r.id}')"` : ''}>
+            <td><span class="badge badge-active">${r.entity}</span></td>
+            <td><strong>${escHtml(truncate(r.display, 60))}</strong></td>
+            <td>${r.status ? `<span class="${badgeClass(r.status)}">${r.status}</span>` : '—'}</td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table>
+    </div></div></div>
+  `;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   KEYBOARD NAVIGATION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+document.addEventListener('keydown', (e) => {
+  // Escape closes modal/confirm
+  if (e.key === 'Escape') {
+    if ($('confirm-overlay').classList.contains('active')) {
+      $('confirm-overlay').classList.remove('active');
+    } else if ($('modal-overlay').classList.contains('active')) {
+      closeModal();
+    }
+  }
+
+  // Arrow key table navigation
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const active = document.activeElement;
+    if (active && active.closest('.tbl')) {
+      e.preventDefault();
+      const rows = Array.from(active.closest('tbody').querySelectorAll('tr'));
+      const idx = rows.indexOf(active.closest('tr'));
+      const next = e.key === 'ArrowDown' ? idx + 1 : idx - 1;
+      if (rows[next]) rows[next].focus();
+    }
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STEP 4: DASHBOARD
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+async function renderDashboard(el) {
+  const stats = await api('stats');
+  const s = stats;
+
+  // Build upcoming court dates (next 5)
+  const upcomingCD = await api('court-dates?status=Scheduled&sort=dateTime&order=asc&limit=5');
+
+  // Recent clients (latest 6)
+  const recentClients = await api('clients?sort=createdAt&order=desc&limit=6');
+  // Get case counts per client
+  const allCases = await api('cases?limit=200');
+  const caseCountByClient = {};
+  allCases.data.forEach(c => { caseCountByClient[c.clientId] = (caseCountByClient[c.clientId] || 0) + 1; });
+
+  el.innerHTML = `
+    <!-- Welcome Banner -->
+    <div class="dash-welcome">
+      <div class="dash-welcome-text">
+        <h2>Good ${new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'}</h2>
+        <p>Here's your firm overview for ${new Date().toLocaleDateString(currentLang, {weekday:'long', month:'long', day:'numeric'})}.</p>
+      </div>
+    </div>
+
+    <!-- KPI Stats Row -->
+    <div class="stats-grid dash-stats">
+      <div class="stat-card dash-stat" data-accent="purple">
+        <div class="dash-stat-icon" style="background:var(--clr-primary-subtle);color:var(--clr-primary);">${icon('folder',22)}</div>
+        <div class="dash-stat-content">
+          <div class="stat-label">Active Cases</div>
+          <div class="stat-value">${fmtNumber(s.cases.active)}</div>
+          <div class="stat-sub">${fmtNumber(s.cases.total)} total &middot; ${s.cases.pending} pending</div>
+        </div>
+      </div>
+      <div class="stat-card dash-stat" data-accent="blue">
+        <div class="dash-stat-icon" style="background:var(--clr-info-bg);color:var(--clr-info);">${icon('users',22)}</div>
+        <div class="dash-stat-content">
+          <div class="stat-label">Clients</div>
+          <div class="stat-value">${fmtNumber(s.clients.active)}</div>
+          <div class="stat-sub">${fmtNumber(s.clients.total)} total</div>
+        </div>
+      </div>
+      <div class="stat-card dash-stat" data-accent="amber">
+        <div class="dash-stat-icon" style="background:var(--clr-warning-bg);color:var(--clr-warning);">${icon('calendar',22)}</div>
+        <div class="dash-stat-content">
+          <div class="stat-label">Court Dates</div>
+          <div class="stat-value">${fmtNumber(s.courtDates.upcoming)}</div>
+          <div class="stat-sub">${s.courtDates.next ? 'Next: ' + fmtDate(s.courtDates.next.dateTime) : 'None scheduled'}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="dash-two-col">
+
+      <!-- Upcoming Court Dates -->
+      <div class="card dash-card">
+        <div class="card-header dash-card-header">
+          <h3><span class="dash-header-icon" style="background:var(--clr-warning-bg);color:var(--clr-warning);">${icon('calendar',16)}</span> Upcoming Court Dates</h3>
+        </div>
+        <div class="card-body flush">
+          ${upcomingCD.data.length === 0 ? '<div style="padding:var(--sp-6);text-align:center;color:var(--clr-text-muted);">No upcoming dates</div>' :
+          `<div class="dash-court-list">
+            ${upcomingCD.data.map((cd, i) => {
+              const dt = new Date(cd.dateTime);
+              const isToday = dt.toDateString() === new Date().toDateString();
+              return `<div class="dash-court-item ${isToday ? 'dash-court-today' : ''}" onclick="navigate('cases','${cd.caseId}')" style="animation-delay:${i*60}ms">
+                <div class="dash-court-date">
+                  <span class="dash-court-month">${dt.toLocaleDateString(currentLang,{month:'short'}).toUpperCase()}</span>
+                  <span class="dash-court-day">${dt.getDate()}</span>
+                  <span class="dash-court-time">${dt.toLocaleTimeString(currentLang,{hour:'2-digit',minute:'2-digit'})}</span>
+                </div>
+                <div class="dash-court-detail">
+                  <div class="dash-court-type">
+                    <span class="${badgeClass(cd.type.split(' ')[0])}">${escHtml(cd.type)}</span>
+                    ${isToday ? '<span class="dash-today-badge">TODAY</span>' : ''}
+                  </div>
+                  <div class="dash-court-case">${escHtml(caseTitle(cd.caseId))}</div>
+                  <div class="dash-court-loc">${icon('map-pin',12)} ${escHtml(truncate(cd.location,45))}</div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>`}
+        </div>
+      </div>
+
+
+
+      <!-- Recent Clients -->
+      <div class="card dash-card">
+        <div class="card-header dash-card-header">
+          <h3><span class="dash-header-icon" style="background:var(--clr-info-bg);color:var(--clr-info);">${icon('users',16)}</span> Recent Clients</h3>
+        </div>
+        <div class="card-body flush">
+          <div class="dash-atty-list">
+            ${recentClients.data.map((cl, i) => {
+              const init = initials(cl.firstName, cl.lastName);
+              const cases = caseCountByClient[cl.id] || 0;
+              return `<div class="dash-atty-row clickable" onclick="navigate('clients','${cl.id}')" style="animation-delay:${i*60}ms">
+                <div class="avatar dash-atty-avatar" title="${escHtml(cl.firstName + ' ' + cl.lastName)}">${init}</div>
+                <div class="dash-atty-info">
+                  <div class="dash-atty-name">${escHtml(cl.firstName)} ${escHtml(cl.lastName)}</div>
+                  <div style="font-size:var(--font-size-xs);color:var(--clr-text-secondary);">${escHtml(cl.clientType)}${cl.company ? ' &middot; ' + escHtml(cl.company) : ''}</div>
+                </div>
+                <div class="dash-atty-metrics">
+                  <span class="${badgeClass(cl.status)}">${cl.status}</span>
+                  <span class="dash-atty-hours">${cases} case${cases !== 1 ? 's' : ''}</span>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- Cases by Practice Area -->
+      <div class="card dash-card">
+        <div class="card-header dash-card-header">
+          <h3><span class="dash-header-icon" style="background:var(--clr-primary-subtle);color:var(--clr-primary);">${icon('folder',16)}</span> Cases by Practice Area</h3>
+        </div>
+        <div class="card-body">
+          ${(() => {
+            const areaMap = {};
+            allCases.data.forEach(c => { areaMap[c.practiceArea] = (areaMap[c.practiceArea] || 0) + 1; });
+            const areas = Object.entries(areaMap).sort((a,b) => b[1] - a[1]);
+            const maxCount = areas[0] ? areas[0][1] : 1;
+            return areas.map(([ area, count ], i) => {
+              const pct = Math.round((count / maxCount) * 100);
+              return `<div style="margin-bottom:var(--sp-3);animation-delay:${i*60}ms">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <span style="font-size:var(--font-size-sm);font-weight:var(--fw-medium);">${escHtml(area)}</span>
+                  <span style="font-size:var(--font-size-xs);color:var(--clr-text-secondary);">${count} case${count !== 1 ? 's' : ''}</span>
+                </div>
+                <div class="progress-bar" style="height:6px;"><div class="progress-fill fill-primary" style="width:${pct}%;"></div></div>
+              </div>`;
+            }).join('');
+          })()}
+        </div>
+      </div>
+
+      <!-- Recent Cases removed -->
+
+    </div>
+  `;
+
+  // Responsive: collapse two-col to one on narrow screens
+  const style = document.createElement('style');
+  style.textContent = '@media(max-width:900px){.dash-two-col{grid-template-columns:1fr !important;}}';
+  el.prepend(style);
+
+  // Animate dashboard cards in with stagger
+  staggerCards(el, '.dash-two-col > .dash-card', 100);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STEP 4: CASES LIST
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+let _casesPage = 1;
+let _casesFilters = { status: '', practiceArea: '', priority: '', search: '', sort: 'createdAt', order: 'desc' };
+let _casesView = 'board'; // 'board' or 'table'
+
+const _statusCols = [
+  { key: 'Active',  label: 'ACTIVE',  dot: 'dot-active'  },
+  { key: 'Pending', label: 'PENDING', dot: 'dot-pending' },
+  { key: 'On Hold', label: 'ON HOLD', dot: 'dot-onhold'  },
+  { key: 'Closed',  label: 'CLOSED',  dot: 'dot-closed'  }
+];
+
+function _priorityColor(p) {
+  const l = (p||'').toLowerCase();
+  if (l==='critical') return 'priority-critical';
+  if (l==='high')     return 'priority-high';
+  if (l==='medium')   return 'priority-medium';
+  return 'priority-low';
+}
+
+function _ringSVG(pct, color, size=56) {
+  const r = 22, c = Math.PI*2*r;
+  const offset = c - (pct/100)*c;
+  return `<div class="bs-ring" style="width:${size}px;height:${size}px;">
+    <svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" class="bs-ring-bg"/>
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" class="bs-ring-fill" stroke="${color}"
+        stroke-dasharray="${c}" stroke-dashoffset="${offset}"/>
+    </svg>
+    <span class="bs-ring-val">${pct}%</span>
+  </div>`;
+}
+
+function renderBoardCard(c) {
+  const filed = c.filingDate ? fmtDate(c.filingDate) : '—';
+  const atty = attorneyName(c.leadAttorneyId);
+  const attyInit = initials(atty.split(' ')[0], atty.split(' ')[1] || '');
+  return `<div class="board-card" onclick="navigate('cases','${c.id}')">
+    <div class="board-card-priority ${_priorityColor(c.priority)}"></div>
+    <div class="board-card-title">${escHtml(truncate(c.title, 50))}</div>
+    <div class="board-card-number">${escHtml(c.caseNumber)}</div>
+    <div class="board-card-tags">
+      <span class="${badgeClass(c.priority)}">${c.priority}</span>
+      <span style="font-size:var(--font-size-xs);color:var(--clr-text-muted);">${escHtml(c.practiceArea)}</span>
+    </div>
+    <div class="board-card-meta">
+      <span style="display:inline-flex;align-items:center;gap:3px;">
+        ${icon('calendar',13)}
+        Filed ${filed}
+      </span>
+      <span>${escHtml(clientName(c.clientId))}</span>
+    </div>
+    <div class="board-card-footer">
+      <div class="avatar" style="width:24px;height:24px;font-size:9px;" title="${escHtml(atty)}">${attyInit}</div>
+      <span style="font-size:var(--font-size-xs);color:var(--clr-text-muted);">${escHtml(atty)}</span>
+    </div>
+  </div>`;
+}
+
+function renderCasesStats(allCases) {
+  const total = allCases.length || 1;
+  const byStatus = {};
+  const byPriority = { Critical:0, High:0, Medium:0, Low:0 };
+  const byArea = {};
+
+  allCases.forEach(c => {
+    byStatus[c.status] = (byStatus[c.status]||0) + 1;
+    if (byPriority.hasOwnProperty(c.priority)) byPriority[c.priority]++;
+    byArea[c.practiceArea] = (byArea[c.practiceArea]||0) + 1;
+  });
+
+  // Status distribution bar
+  const statusColors = { Active: 'var(--clr-primary)', Pending: 'var(--clr-warning)', 'On Hold': 'var(--clr-info)', Closed: 'var(--clr-success)' };
+  const statusBar = _statusCols.map(s => {
+    const count = byStatus[s.key] || 0;
+    const pct = Math.max((count/total)*100, 2);
+    return `<div class="bs-bar-seg" style="flex:${pct};background:${statusColors[s.key]||'var(--clr-border)'};" title="${s.key}: ${count}"></div>`;
+  }).join('');
+  const statusLegend = _statusCols.map(s => {
+    const count = byStatus[s.key] || 0;
+    return `<span class="bs-legend-item"><span class="bs-list-dot" style="background:${statusColors[s.key]};"></span>${s.key} (${count})</span>`;
+  }).join('');
+
+  // Priority rings
+  const priColors = { Critical:'var(--clr-danger)', High:'var(--clr-accent)', Medium:'var(--clr-warning)', Low:'var(--clr-success)' };
+  const priRings = Object.entries(byPriority).map(([p, count]) => {
+    const pct = Math.round((count/total)*100);
+    return `<div class="bs-ring-item">${_ringSVG(pct, priColors[p])}<div class="bs-ring-label">${p}</div><div style="font-size:var(--font-size-xs);font-weight:600;">${count}</div></div>`;
+  }).join('');
+
+  // Practice area list
+  const areaList = Object.entries(byArea).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([area, count]) => {
+    const pct = Math.round((count/total)*100);
+    return `<div class="bs-list-item"><span style="display:flex;align-items:center;gap:var(--sp-2);"><span class="bs-list-dot" style="background:var(--clr-primary);"></span>${escHtml(area)}</span><span style="font-weight:600;">${count}</span></div>`;
+  }).join('');
+
+  return `<div class="board-stats">
+    <!-- Status Distribution -->
+    <div class="card"><div class="card-body">
+      <div class="bs-title">Status Distribution</div>
+      <div class="bs-bar-row">${statusBar}</div>
+      <div class="bs-legend">${statusLegend}</div>
+    </div></div>
+
+    <!-- Practice Areas -->
+    <div class="card"><div class="card-body">
+      <div class="bs-title">By Practice Area</div>
+      ${areaList}
+    </div></div>
+  </div>`;
+}
+
+async function renderCases(el) {
+  await refreshLookups();
+
+  // For board view, fetch ALL cases (no pagination) to group by status
+  const allRes = await api('cases?limit=200&sort=filingDate&order=desc');
+  const allCases = allRes.data;
+
+  // Apply client-side filters for board view
+  let filtered = allCases;
+  if (_casesFilters.priority) filtered = filtered.filter(c => c.priority === _casesFilters.priority);
+  if (_casesFilters.practiceArea) filtered = filtered.filter(c => c.practiceArea === _casesFilters.practiceArea);
+  if (_casesFilters.search) {
+    const q = _casesFilters.search.toLowerCase();
+    filtered = filtered.filter(c => (c.title+c.caseNumber+c.description).toLowerCase().includes(q));
+  }
+  // For board view, ignore status filter (all columns visible); for table, apply it
+  let tableCases = filtered;
+  if (_casesFilters.status) tableCases = filtered.filter(c => c.status === _casesFilters.status);
+
+  // Sort filtered by filing date
+  const sortDir = _casesFilters.order === 'asc' ? 1 : -1;
+  const sortKey = _casesFilters.sort;
+  const sorter = (a,b) => {
+    const va = a[sortKey] || '', vb = b[sortKey] || '';
+    return va < vb ? -sortDir : va > vb ? sortDir : 0;
+  };
+
+  const areas = [...new Set(allCases.map(c => c.practiceArea))].sort();
+
+  el.innerHTML = `
+    <div class="toolbar">
+      <div class="toolbar-start">
+        <input type="search" id="cases-search" placeholder="Search cases..." value="${escHtml(_casesFilters.search)}" style="width:180px;">
+        <select id="cases-area-filter">
+          <option value="">All Practice Areas</option>
+          ${areas.map(a => `<option value="${a}" ${_casesFilters.practiceArea===a?'selected':''}>${a}</option>`).join('')}
+        </select>
+        <select id="cases-priority-filter">
+          <option value="">All Priorities</option>
+          <option value="Critical" ${_casesFilters.priority==='Critical'?'selected':''}>Critical</option>
+          <option value="High" ${_casesFilters.priority==='High'?'selected':''}>High</option>
+          <option value="Medium" ${_casesFilters.priority==='Medium'?'selected':''}>Medium</option>
+          <option value="Low" ${_casesFilters.priority==='Low'?'selected':''}>Low</option>
+        </select>
+      </div>
+      <div class="toolbar-end">
+        <select id="cases-board-sort" style="font-size:var(--font-size-xs);">
+          <option value="filingDate-desc" ${sortKey==='filingDate'&&_casesFilters.order==='desc'?'selected':''}>Filed: Newest</option>
+          <option value="filingDate-asc" ${sortKey==='filingDate'&&_casesFilters.order==='asc'?'selected':''}>Filed: Oldest</option>
+          <option value="priority-asc" ${sortKey==='priority'&&_casesFilters.order==='asc'?'selected':''}>Priority: High→Low</option>
+          <option value="title-asc" ${sortKey==='title'&&_casesFilters.order==='asc'?'selected':''}>Title: A→Z</option>
+        </select>
+        <button class="btn btn-primary" id="add-case-btn">+ ${t('addCase')}</button>
+      </div>
+    </div>
+    <div id="cases-view-container">
+      ${renderBoardView(filtered.sort(sorter), allCases)}
+    </div>
+  `;
+
+  initCustomDropdowns(el);
+
+  // Events
+  const searchInput = document.getElementById('cases-search');
+  let searchTimer;
+  searchInput.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { _casesFilters.search = searchInput.value.trim(); renderCases(el); }, 300);
+  });
+  document.getElementById('cases-area-filter').addEventListener('change', e => { _casesFilters.practiceArea = e.target.value; renderCases(el); });
+  document.getElementById('cases-priority-filter').addEventListener('change', e => { _casesFilters.priority = e.target.value; renderCases(el); });
+  document.getElementById('cases-board-sort').addEventListener('change', e => {
+    const [f, o] = e.target.value.split('-');
+    _casesFilters.sort = f; _casesFilters.order = o;
+    renderCases(el);
+  });
+  document.getElementById('add-case-btn').addEventListener('click', () => openCaseModal());
+
+  // Table sortable headers
+  el.querySelectorAll('.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      const field = th.dataset.sort;
+      if (_casesFilters.sort === field) _casesFilters.order = _casesFilters.order === 'asc' ? 'desc' : 'asc';
+      else { _casesFilters.sort = field; _casesFilters.order = 'asc'; }
+      renderCases(el);
+    });
+  });
+}
+
+function renderBoardView(cases, allCases) {
+  const cols = _statusCols.map(s => {
+    const colCases = cases.filter(c => c.status === s.key);
+    return `<div class="board-col">
+      <div class="board-col-hdr">
+        <span class="board-col-title"><span class="board-col-dot ${s.dot}"></span>${s.label}</span>
+        <span class="board-col-count">${colCases.length}</span>
+      </div>
+      <div class="board-col-body">
+        ${colCases.length === 0
+          ? `<div style="text-align:center;padding:var(--sp-6) var(--sp-3);color:var(--clr-text-muted);font-size:var(--font-size-xs);">No cases</div>`
+          : colCases.map(c => renderBoardCard(c)).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  return `<div class="board-layout">
+    <div class="board-columns">${cols}</div>
+    ${renderCasesStats(allCases)}
+  </div>`;
+}
+
+function renderTableView(cases) {
+  if (cases.length === 0) return renderEmpty(icon('folder',40), t('noResults'), 'No cases match your filters.', t('addCase'), () => openCaseModal());
+  return `<div class="card"><div class="card-body flush"><div class="tbl-wrap"><table class="tbl" role="grid">
+    <thead><tr>
+      <th class="sortable" data-sort="caseNumber">Case # <span class="sort-arrow">${_casesFilters.sort==='caseNumber' ? (_casesFilters.order==='asc'?'▲':'▼') : '⇅'}</span></th>
+      <th class="sortable" data-sort="title">Title <span class="sort-arrow">${_casesFilters.sort==='title' ? (_casesFilters.order==='asc'?'▲':'▼') : '⇅'}</span></th>
+      <th>Client</th>
+      <th>Lead Attorney</th>
+      <th class="sortable" data-sort="practiceArea">Practice Area <span class="sort-arrow">${_casesFilters.sort==='practiceArea' ? (_casesFilters.order==='asc'?'▲':'▼') : '⇅'}</span></th>
+      <th class="sortable" data-sort="status">Status <span class="sort-arrow">${_casesFilters.sort==='status' ? (_casesFilters.order==='asc'?'▲':'▼') : '⇅'}</span></th>
+      <th class="sortable" data-sort="priority">Priority <span class="sort-arrow">${_casesFilters.sort==='priority' ? (_casesFilters.order==='asc'?'▲':'▼') : '⇅'}</span></th>
+      <th class="sortable" data-sort="filingDate">Filed <span class="sort-arrow">${_casesFilters.sort==='filingDate' ? (_casesFilters.order==='asc'?'▲':'▼') : '⇅'}</span></th>
+    </tr></thead>
+    <tbody>
+      ${cases.map(c => `<tr class="clickable" tabindex="0" onclick="navigate('cases','${c.id}')" onkeydown="if(event.key==='Enter')navigate('cases','${c.id}')">
+        <td><strong>${escHtml(c.caseNumber)}</strong></td>
+        <td style="max-width:250px;"><strong>${escHtml(truncate(c.title,45))}</strong></td>
+        <td>${escHtml(clientName(c.clientId))}</td>
+        <td>${escHtml(attorneyName(c.leadAttorneyId))}</td>
+        <td><span style="font-size:var(--font-size-xs);">${escHtml(c.practiceArea)}</span></td>
+        <td><span class="${badgeClass(c.status)}">${c.status}</span></td>
+        <td><span class="${badgeClass(c.priority)}">${c.priority}</span></td>
+        <td style="white-space:nowrap;">${fmtDate(c.filingDate)}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table></div></div></div>`;
+}
+
+/* —— Add / Edit Case Modal —— */
+function openCaseModal(existingCase) {
+  const c = existingCase || {};
+  const isEdit = !!c.id;
+  const body = `
+    <div class="form-row">
+      <div class="form-group"><label>Title <span class="required">*</span></label><input id="cf-title" value="${escHtml(c.title||'')}" placeholder="e.g. Smith v. Jones"><div class="field-error"></div></div>
+      <div class="form-group"><label>Case Number <span class="required">*</span></label><input id="cf-number" value="${escHtml(c.caseNumber||'')}" placeholder="2026-CV-00000"><div class="field-error"></div></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Client <span class="required">*</span></label><select id="cf-client"><option value="">— Select Client —</option>${clientOptions(c.clientId)}</select><div class="field-error"></div></div>
+      <div class="form-group"><label>Lead Attorney <span class="required">*</span></label><select id="cf-attorney"><option value="">— Select Attorney —</option>${attorneyOptions(c.leadAttorneyId)}</select><div class="field-error"></div></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Practice Area <span class="required">*</span></label>
+        <select id="cf-area">
+          <option value="">— Select —</option>
+          ${['Corporate Litigation','Family Law','Intellectual Property','Immigration','Criminal Defense','Real Estate','Employment Law','Tax Law'].map(a => `<option value="${a}" ${c.practiceArea===a?'selected':''}>${a}</option>`).join('')}
+        </select><div class="field-error"></div>
+      </div>
+      <div class="form-group"><label>Case Type</label>
+        <select id="cf-type">
+          ${['Civil','Criminal','Family','Administrative','Transactional'].map(t => `<option value="${t}" ${c.caseType===t?'selected':''}>${t}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Status</label>
+        <select id="cf-status">
+          ${['Active','Pending','Closed','On Hold'].map(s => `<option value="${s}" ${(c.status||'Active')===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group"><label>Priority</label>
+        <select id="cf-priority">
+          ${['Critical','High','Medium','Low'].map(p => `<option value="${p}" ${(c.priority||'Medium')===p?'selected':''}>${p}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Court / Forum</label><input id="cf-court" value="${escHtml(c.courtName||'')}"></div>
+      <div class="form-group"><label>Judge</label><input id="cf-judge" value="${escHtml(c.judge||'')}"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Opposing Counsel</label><input id="cf-opposing" value="${escHtml(c.opposingCounsel||'')}"></div>
+      <div class="form-group"><label>Filing Date</label><input type="text" id="cf-filing" placeholder="YYYY-MM-DD" value="${c.filingDate||''}"></div>
+    </div>
+    <div class="form-group"><label>Statute of Limitations</label><input type="text" id="cf-sol" placeholder="YYYY-MM-DD" value="${c.statuteOfLimitations||''}"></div>
+    <div class="form-group"><label>Description</label><textarea id="cf-desc" rows="3">${escHtml(c.description||'')}</textarea></div>
+  `;
+
+  openModal(isEdit ? 'Edit Case' : t('addCase'), body, async () => {
+    const valid = validateForm({
+      'cf-title': { required: true, label: 'Title', minLength: 3 },
+      'cf-number': { required: true, label: 'Case Number' },
+      'cf-client': { required: true, label: 'Client' },
+      'cf-attorney': { required: true, label: 'Lead Attorney' },
+      'cf-area': { required: true, label: 'Practice Area' }
+    });
+    if (!valid) return;
+
+    const data = {
+      title: v('cf-title'), caseNumber: v('cf-number'), clientId: v('cf-client'),
+      leadAttorneyId: v('cf-attorney'), practiceArea: v('cf-area'), caseType: v('cf-type'),
+      status: v('cf-status'), priority: v('cf-priority'), courtName: v('cf-court'),
+      judge: v('cf-judge'), opposingCounsel: v('cf-opposing'), filingDate: v('cf-filing'),
+      statuteOfLimitations: v('cf-sol'), description: v('cf-desc')
+    };
+
+    try {
+      if (isEdit) {
+        await api(`cases/${c.id}`, 'PUT', data);
+        showToast(`Case ${t('updated')}`, 'success');
+      } else {
+        await api('cases', 'POST', data);
+        showToast(`Case ${t('created')}`, 'success');
+      }
+      closeModal();
+      await refreshLookups();
+      loadCurrentRoute();
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  }, isEdit ? t('save') : t('create'));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STEP 4: CASE DETAIL
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+let _caseDetailTab = 'overview';
+
+async function renderCaseDetail(el, id) {
+  await refreshLookups();
+  const c = await api(`cases/${id}`);
+  const billingSummary = await api(`cases/${id}/billing-summary`);
+
+  el.innerHTML = `
+    <!-- Back + Header -->
+    <div style="margin-bottom:var(--sp-3);">
+      <button class="btn btn-ghost btn-sm" onclick="navigate('cases')" style="margin-bottom:var(--sp-3);">← ${t('back')}</button>
+    </div>
+    <div class="detail-header">
+      <div>
+        <div class="detail-title">${escHtml(c.title)}</div>
+        <div class="detail-subtitle">
+          <span class="${badgeClass(c.status)}">${c.status}</span>
+          <span class="${badgeClass(c.priority)}">${c.priority}</span>
+          <span>${escHtml(c.caseNumber)}</span>
+          <span>&middot; ${escHtml(c.practiceArea)}</span>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn btn-ghost" id="case-edit-btn">${icon('edit-pen',14)} ${t('edit')}</button>
+        <button class="btn btn-danger btn-sm" id="case-delete-btn">${icon('trash',14)} ${t('delete')}</button>
+      </div>
+    </div>
+
+    <div id="case-overview-content"></div>
+    <div id="case-timeline-content" style="margin-top:var(--sp-6);"></div>
+  `;
+
+  // Edit / Delete
+  document.getElementById('case-edit-btn').addEventListener('click', () => openCaseModal(c));
+  document.getElementById('case-delete-btn').addEventListener('click', () => {
+    confirmDialog(t('confirmDelete'), t('confirmDeleteMsg'), async () => {
+      try {
+        await api(`cases/${id}`, 'DELETE');
+        showToast(`Case ${t('deleted')}`, 'success');
+        await refreshLookups();
+        navigate('cases');
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+  });
+
+  // Render overview and timeline inline
+  renderCaseOverview(document.getElementById('case-overview-content'), c, billingSummary);
+  await renderCaseTimeline(document.getElementById('case-timeline-content'), id);
+}
+
+function renderCaseOverview(container, c, bs) {
+  container.innerHTML = `
+    <!-- Billing summary cards -->
+    <div class="stats-grid" style="margin-bottom:var(--sp-6);">
+      <div class="stat-card"><div class="stat-label">Total Billed</div><div class="stat-value">${fmtCurrency(bs.totalAmount)}</div><div class="stat-sub">${bs.totalHours}h across ${bs.entryCount} entries</div></div>
+      <div class="stat-card"><div class="stat-label">Paid</div><div class="stat-value" style="color:var(--clr-success)">${fmtCurrency(bs.paid)}</div></div>
+      <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value" style="color:var(--clr-info)">${fmtCurrency(bs.pending)}</div></div>
+      <div class="stat-card"><div class="stat-label">Overdue</div><div class="stat-value" style="color:var(--clr-danger)">${fmtCurrency(bs.overdue)}</div></div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-field"><div class="field-label">Client</div><div class="field-value"><a href="#/clients/${c.clientId}">${escHtml(clientName(c.clientId))}</a></div></div>
+      <div class="detail-field"><div class="field-label">Lead Attorney</div><div class="field-value">${escHtml(attorneyName(c.leadAttorneyId))}</div></div>
+      <div class="detail-field"><div class="field-label">Practice Area</div><div class="field-value">${escHtml(c.practiceArea)}</div></div>
+      <div class="detail-field"><div class="field-label">Case Type</div><div class="field-value">${escHtml(c.caseType || '—')}</div></div>
+      <div class="detail-field"><div class="field-label">Court / Forum</div><div class="field-value">${escHtml(c.courtName || '—')}</div></div>
+      <div class="detail-field"><div class="field-label">Judge</div><div class="field-value">${escHtml(c.judge || '—')}</div></div>
+      <div class="detail-field"><div class="field-label">Opposing Counsel</div><div class="field-value">${escHtml(c.opposingCounsel || '—')}</div></div>
+      <div class="detail-field"><div class="field-label">Filing Date</div><div class="field-value">${fmtDate(c.filingDate)}</div></div>
+      <div class="detail-field"><div class="field-label">Statute of Limitations</div><div class="field-value">${c.statuteOfLimitations ? fmtDate(c.statuteOfLimitations) : '—'}</div></div>
+      <div class="detail-field"><div class="field-label">Created</div><div class="field-value">${fmtDateTime(c.createdAt)}</div></div>
+      <div class="detail-field"><div class="field-label">Last Updated</div><div class="field-value">${fmtDateTime(c.updatedAt)}</div></div>
+    </div>
+
+    ${c.description ? `<div class="card" style="margin-top:var(--sp-4);">
+      <div class="card-header"><h3>Description</h3></div>
+      <div class="card-body"><p style="white-space:pre-wrap;color:var(--clr-text-secondary);line-height:1.7;">${escHtml(c.description)}</p></div>
+    </div>` : ''}
+  `;
+}
+
+async function renderCaseTimeline(container, caseId) {
+  const res = await api(`cases/${caseId}/timeline`);
+  const events = res.data;
+
+  if (!events.length) {
+    container.innerHTML = renderEmpty(icon('calendar',40), 'No timeline events', 'Court dates for this case will appear here.');
+    return;
+  }
+
+  // Filter out billing events — only show court dates
+  const filteredEvents = events.filter(ev => ev.type !== 'billing');
+  if (!filteredEvents.length) {
+    container.innerHTML = renderEmpty(icon('calendar',40), 'No timeline events', 'Court dates for this case will appear here.');
+    return;
+  }
+  const typeIcons = { court_date: icon('calendar',14) };
+  const typeColors = { court_date: 'var(--clr-info) ' };
+
+  container.innerHTML = `
+    <h3 style="margin-bottom:var(--sp-4);font-size:var(--font-size-lg);font-weight:var(--fw-semibold);">Timeline</h3>
+    <div style="position:relative;padding-inline-start:var(--sp-8);">
+      <div style="position:absolute;inset-inline-start:14px;top:0;bottom:0;width:2px;background:var(--clr-border);"></div>
+      ${filteredEvents.map(ev => `
+        <div style="position:relative;margin-bottom:var(--sp-5);padding:var(--sp-4);background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius-md);">
+          <div style="position:absolute;inset-inline-start:-26px;top:var(--sp-4);width:24px;height:24px;background:var(--clr-surface);border:2px solid ${typeColors[ev.type]};border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;font-size:12px;">${typeIcons[ev.type]||'•'}</div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--sp-3);flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:var(--fw-semibold);margin-bottom:2px;">${escHtml(ev.title)}</div>
+              <div style="font-size:var(--font-size-sm);color:var(--clr-text-secondary);">${escHtml(truncate(ev.detail || '', 120))}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:var(--sp-2);flex-shrink:0;">
+              ${ev.status ? `<span class="${badgeClass(ev.status)}">${ev.status}</span>` : ''}
+              <span style="font-size:var(--font-size-xs);color:var(--clr-text-muted);white-space:nowrap;">${fmtDate(ev.date)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STEP 5: CLIENTS LIST
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+let _clientsPage = 1;
+let _clientsFilters = { status: '', clientType: '', search: '', sort: 'createdAt', order: 'desc' };
+
+async function renderClients(el) {
+  const params = new URLSearchParams();
+  params.set('page', _clientsPage); params.set('limit', 15);
+  if (_clientsFilters.status) params.set('status', _clientsFilters.status);
+  if (_clientsFilters.clientType) params.set('clientType', _clientsFilters.clientType);
+  if (_clientsFilters.search) params.set('search', _clientsFilters.search);
+  params.set('sort', _clientsFilters.sort); params.set('order', _clientsFilters.order);
+
+  const res = await api('clients?' + params.toString());
+  const clients = res.data;
+
+  el.innerHTML = `
+    <div class="toolbar">
+      <div class="toolbar-start">
+        <input type="search" id="cli-search" placeholder="Search clients..." value="${escHtml(_clientsFilters.search)}" style="width:200px;">
+        <select id="cli-status-filter">
+          <option value="">All Status</option>
+          ${['Active','Inactive','Prospective'].map(s => `<option value="${s}" ${_clientsFilters.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+        <select id="cli-type-filter">
+          <option value="">All Types</option>
+          ${['Individual','Corporate','Government','Non-Profit'].map(t => `<option value="${t}" ${_clientsFilters.clientType===t?'selected':''}>${t}</option>`).join('')}
+        </select>
+      </div>
+      <div class="toolbar-end"><button class="btn btn-primary" id="add-client-btn">+ ${t('addClient')}</button></div>
+    </div>
+    <div class="card"><div class="card-body flush">
+      ${clients.length === 0
+        ? renderEmpty(icon('users',40), t('noResults'), 'No clients match your filters.', t('addClient'), () => openClientModal())
+        : `<div class="tbl-wrap"><table class="tbl">
+        <thead><tr>
+          <th></th>
+          <th class="sortable" data-sort="lastName">Name</th>
+          <th>Company</th>
+          <th class="sortable" data-sort="clientType">Type</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>City</th>
+          <th class="sortable" data-sort="status">Status</th>
+        </tr></thead>
+        <tbody>${clients.map(c => `<tr class="clickable" tabindex="0" onclick="navigate('clients','${c.id}')" onkeydown="if(event.key==='Enter')navigate('clients','${c.id}')">
+          <td><div class="avatar sm">${initials(c.firstName,c.lastName)}</div></td>
+          <td><strong>${escHtml(c.firstName)} ${escHtml(c.lastName)}</strong></td>
+          <td>${escHtml(c.company || '—')}</td>
+          <td><span style="font-size:var(--font-size-xs);">${escHtml(c.clientType)}</span></td>
+          <td style="font-size:var(--font-size-xs);">${escHtml(c.email)}</td>
+          <td style="white-space:nowrap;">${escHtml(c.phone)}</td>
+          <td>${escHtml(c.city || '—')}</td>
+          <td><span class="${badgeClass(c.status)}">${c.status}</span></td>
+        </tr>`).join('')}</tbody>
+      </table></div>`}
+    </div>
+    ${res.totalPages > 1 ? `<div class="pagination"><span>Showing ${(res.page-1)*res.limit+1}–${Math.min(res.page*res.limit, res.total)} of ${res.total}</span><div class="pagination-btns">
+      <button ${res.page<=1?'disabled':''} onclick="_clientsPage=${res.page-1};renderClients($('content'))">‹</button>
+      ${Array.from({length:res.totalPages},(_,i)=>`<button class="${i+1===res.page?'active':''}" onclick="_clientsPage=${i+1};renderClients($('content'))">${i+1}</button>`).join('')}
+      <button ${res.page>=res.totalPages?'disabled':''} onclick="_clientsPage=${res.page+1};renderClients($('content'))">›</button>
+    </div></div>` : ''}
+    </div>`;
+
+  initCustomDropdowns(el);
+
+  let st; document.getElementById('cli-search').addEventListener('input', e => { clearTimeout(st); st = setTimeout(() => { _clientsFilters.search = e.target.value.trim(); _clientsPage=1; renderClients(el); }, 300); });
+  document.getElementById('cli-status-filter').addEventListener('change', e => { _clientsFilters.status = e.target.value; _clientsPage=1; renderClients(el); });
+  document.getElementById('cli-type-filter').addEventListener('change', e => { _clientsFilters.clientType = e.target.value; _clientsPage=1; renderClients(el); });
+  el.querySelectorAll('.sortable').forEach(th => th.addEventListener('click', () => { const f=th.dataset.sort; if(_clientsFilters.sort===f) _clientsFilters.order=_clientsFilters.order==='asc'?'desc':'asc'; else { _clientsFilters.sort=f; _clientsFilters.order='asc'; } _clientsPage=1; renderClients(el); }));
+  document.getElementById('add-client-btn').addEventListener('click', () => openClientModal());
+}
+
+function openClientModal(existing) {
+  const c = existing || {};
+  const isEdit = !!c.id;
+  const body = `
+    <div class="form-row">
+      <div class="form-group"><label>First Name <span class="required">*</span></label><input id="clf-fn" value="${escHtml(c.firstName||'')}"><div class="field-error"></div></div>
+      <div class="form-group"><label>Last Name <span class="required">*</span></label><input id="clf-ln" value="${escHtml(c.lastName||'')}"><div class="field-error"></div></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Email <span class="required">*</span></label><input type="email" id="clf-email" value="${escHtml(c.email||'')}"><div class="field-error"></div></div>
+      <div class="form-group"><label>Phone</label><input id="clf-phone" value="${escHtml(c.phone||'')}"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Company</label><input id="clf-company" value="${escHtml(c.company||'')}"></div>
+      <div class="form-group"><label>Client Type</label><select id="clf-type">${['Individual','Corporate','Government','Non-Profit'].map(t=>`<option value="${t}" ${(c.clientType||'Individual')===t?'selected':''}>${t}</option>`).join('')}</select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Address</label><input id="clf-addr" value="${escHtml(c.address||'')}"></div>
+      <div class="form-group"><label>City</label><input id="clf-city" value="${escHtml(c.city||'')}"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>State</label><input id="clf-state" value="${escHtml(c.state||'')}"></div>
+      <div class="form-group"><label>ZIP</label><input id="clf-zip" value="${escHtml(c.zip||'')}"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Status</label><select id="clf-status">${['Active','Inactive','Prospective'].map(s=>`<option value="${s}" ${(c.status||'Active')===s?'selected':''}>${s}</option>`).join('')}</select></div>
+      <div class="form-group"><label>Date of Birth</label><input type="text" id="clf-dob" placeholder="YYYY-MM-DD" value="${c.dateOfBirth||''}"></div>
+    </div>
+    <div class="form-group"><label>Notes</label><textarea id="clf-notes" rows="2">${escHtml(c.notes||'')}</textarea></div>`;
+
+  openModal(isEdit ? 'Edit Client' : t('addClient'), body, async () => {
+    if (!validateForm({'clf-fn':{required:true,label:'First Name'},'clf-ln':{required:true,label:'Last Name'},'clf-email':{required:true,label:'Email',pattern:/^[^\s@]+@[^\s@]+\.[^\s@]+$/,patternMsg:'Valid email required'}})) return;
+    const data = {firstName:v('clf-fn'),lastName:v('clf-ln'),email:v('clf-email'),phone:v('clf-phone'),company:v('clf-company'),clientType:v('clf-type'),address:v('clf-addr'),city:v('clf-city'),state:v('clf-state'),zip:v('clf-zip'),status:v('clf-status'),dateOfBirth:v('clf-dob'),notes:v('clf-notes')};
+    try {
+      if (isEdit) { await api(`clients/${c.id}`,'PUT',data); showToast(`Client ${t('updated')}`,'success'); }
+      else { await api('clients','POST',data); showToast(`Client ${t('created')}`,'success'); }
+      closeModal(); await refreshLookups(); loadCurrentRoute();
+    } catch(err) { showToast(err.message,'error'); }
+  }, isEdit ? t('save') : t('create'));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STEP 5: CLIENT DETAIL
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+async function renderClientDetail(el, id) {
+  await refreshLookups();
+  const c = await api(`clients/${id}`);
+  const clientCases = await api(`cases?clientId=${id}&limit=50`);
+
+  el.innerHTML = `
+    <div style="margin-bottom:var(--sp-3);"><button class="btn btn-ghost btn-sm" onclick="navigate('clients')">← ${t('back')}</button></div>
+    <div class="detail-header">
+      <div style="display:flex;align-items:center;gap:var(--sp-4);">
+        <div class="avatar lg">${initials(c.firstName,c.lastName)}</div>
+        <div>
+          <div class="detail-title">${escHtml(c.firstName)} ${escHtml(c.lastName)}</div>
+          <div class="detail-subtitle">
+            <span class="${badgeClass(c.status)}">${c.status}</span>
+            <span>${escHtml(c.clientType)}</span>
+            ${c.company ? `<span>&middot; ${escHtml(c.company)}</span>` : ''}
+          </div>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn btn-ghost" id="client-edit-btn">${icon('edit-pen',14)} ${t('edit')}</button>
+        <button class="btn btn-danger btn-sm" id="client-delete-btn">${icon('trash',14)} ${t('delete')}</button>
+      </div>
+    </div>
+
+    <div class="stats-grid" style="margin-bottom:var(--sp-6);">
+      <div class="stat-card"><div class="stat-label">Cases</div><div class="stat-value">${clientCases.total}</div></div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-field"><div class="field-label">Email</div><div class="field-value"><a href="mailto:${escHtml(c.email)}">${escHtml(c.email)}</a></div></div>
+      <div class="detail-field"><div class="field-label">Phone</div><div class="field-value">${escHtml(c.phone||'—')}</div></div>
+      <div class="detail-field"><div class="field-label">Company</div><div class="field-value">${escHtml(c.company||'—')}</div></div>
+      <div class="detail-field"><div class="field-label">Type</div><div class="field-value">${escHtml(c.clientType)}</div></div>
+      <div class="detail-field"><div class="field-label">Address</div><div class="field-value">${escHtml(c.address||'—')}</div></div>
+      <div class="detail-field"><div class="field-label">City / State / ZIP</div><div class="field-value">${escHtml([c.city,c.state,c.zip].filter(Boolean).join(', ')||'—')}</div></div>
+      <div class="detail-field"><div class="field-label">Date of Birth</div><div class="field-value">${c.dateOfBirth ? fmtDate(c.dateOfBirth) : '—'}</div></div>
+      <div class="detail-field"><div class="field-label">Member Since</div><div class="field-value">${fmtDate(c.createdAt)}</div></div>
+    </div>
+
+    ${c.notes ? `<div class="card" style="margin-top:var(--sp-4);margin-bottom:var(--sp-6);"><div class="card-header"><h3>Notes</h3></div><div class="card-body"><p style="white-space:pre-wrap;color:var(--clr-text-secondary);">${escHtml(c.notes)}</p></div></div>` : ''}
+
+    <div class="card" style="margin-top:var(--sp-4);">
+      <div class="card-header"><h3>${icon('folder',18)} Cases (${clientCases.total})</h3></div>
+      <div class="card-body flush">
+        ${clientCases.data.length === 0 ? '<div style="padding:var(--sp-6);text-align:center;color:var(--clr-text-muted);">No cases for this client.</div>' :
+        `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Case #</th><th>Title</th><th>Practice Area</th><th>Status</th><th>Priority</th><th>Filed</th></tr></thead><tbody>
+          ${clientCases.data.map(cs => `<tr class="clickable" onclick="navigate('cases','${cs.id}')"><td><strong>${escHtml(cs.caseNumber)}</strong></td><td>${escHtml(truncate(cs.title,40))}</td><td style="font-size:var(--font-size-xs);">${escHtml(cs.practiceArea)}</td><td><span class="${badgeClass(cs.status)}">${cs.status}</span></td><td><span class="${badgeClass(cs.priority)}">${cs.priority}</span></td><td style="white-space:nowrap;">${fmtDate(cs.filingDate)}</td></tr>`).join('')}
+        </tbody></table></div>`}
+      </div>
+    </div>`;
+
+  document.getElementById('client-edit-btn').addEventListener('click', () => openClientModal(c));
+  document.getElementById('client-delete-btn').addEventListener('click', () => {
+    confirmDialog(t('confirmDelete'), t('confirmDeleteMsg'), async () => {
+      try { await api(`clients/${id}`,'DELETE'); showToast(`Client ${t('deleted')}`,'success'); await refreshLookups(); navigate('clients'); }
+      catch(err) { showToast(err.message,'error'); }
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STEP 6: SETTINGS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+async function renderSettings(el, section) {
+  const sec = section || 'general';
+
+  el.innerHTML = `
+    <div class="settings-page">
+      <!-- Horizontal tab bar -->
+      <div class="settings-tabs">
+        <button class="settings-tab ${sec==='general'?'active':''}" onclick="navigate('settings','general')">${icon('settings',16)} General</button>
+        <button class="settings-tab ${sec==='display'?'active':''}" onclick="navigate('settings','display')">${icon('monitor',16)} Display</button>
+        <button class="settings-tab ${sec==='accessibility'?'active':''}" onclick="navigate('settings','accessibility')">${icon('accessibility',16)} Accessibility</button>
+        <button class="settings-tab ${sec==='about'?'active':''}" onclick="navigate('settings','about')">${icon('info',16)} About</button>
+      </div>
+
+      <!-- Settings content area -->
+      <div id="settings-content" class="settings-content"></div>
+    </div>
+  `;
+
+  const target = document.getElementById('settings-content');
+  switch (sec) {
+    case 'general': renderSettingsGeneral(target); break;
+    case 'display': renderSettingsDisplay(target); break;
+    case 'accessibility': renderSettingsAccessibility(target); break;
+    case 'about': renderSettingsAbout(target); break;
+    default: renderSettingsGeneral(target);
+  }
+}
+
+function renderSettingsGeneral(el) {
+  const theme = document.documentElement.dataset.theme || 'light';
+  const ds = JSON.parse(localStorage.getItem('cl_display') || 'null') || { highContrast: false };
+
+  el.innerHTML = `
+    <div class="settings-section-header">
+      <div>
+        <h2 class="settings-title">General settings</h2>
+        <p class="settings-subtitle">Configure your overall application settings.</p>
+      </div>
+    </div>
+
+    <div class="settings-rows">
+      <!-- Theme Toggle -->
+      <div class="settings-row">
+        <div class="settings-row-label">
+          <div class="settings-row-title">Dark Mode</div>
+          <div class="settings-row-desc">Prefer less brightness? Switch to dark mode.</div>
+        </div>
+        <div class="settings-row-control">
+          <div class="settings-toggle ${theme==='dark'?'active':''}" id="toggle-dark-mode">
+            <div class="settings-toggle-track"><div class="settings-toggle-thumb"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- High Contrast (last row) -->
+      <div class="settings-row" style="border-bottom:none;">
+        <div class="settings-row-label">
+          <div class="settings-row-title">High Contrast Mode</div>
+          <div class="settings-row-desc">This mode enhances contrast for easier viewing. Ideal for Windows and low-res monitors.</div>
+        </div>
+        <div class="settings-row-control">
+          <div class="settings-toggle ${ds.highContrast?'active':''}" id="toggle-high-contrast">
+            <div class="settings-toggle-track"><div class="settings-toggle-thumb"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:var(--sp-3);justify-content:flex-end;margin-top:var(--sp-5);padding:var(--sp-4);border-top:1px solid var(--clr-border);border-radius:0 0 var(--radius-lg) var(--radius-lg);background:var(--clr-surface);">
+      <button class="btn btn-ghost" id="settings-cancel">Cancel</button>
+      <button class="btn btn-primary" id="settings-update">Update</button>
+    </div>
+  `;
+
+  // Event listeners
+  document.getElementById('settings-cancel').addEventListener('click', () => navigate('dashboard'));
+  document.getElementById('settings-update').addEventListener('click', () => showToast('Settings saved','success'));
+
+  document.getElementById('toggle-dark-mode').addEventListener('click', () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('cl_theme', next);
+    updateThemeIcon(next);
+    renderSettingsGeneral(el);
+  });
+
+  document.getElementById('toggle-high-contrast').addEventListener('click', () => {
+    const d = JSON.parse(localStorage.getItem('cl_display') || 'null') || displayDefaults;
+    d.highContrast = !d.highContrast;
+    saveDisplaySettings(d);
+    renderSettingsGeneral(el);
+  });
+}
+
+function renderSettingsDisplay(el) {
+  const ds = JSON.parse(localStorage.getItem('cl_display') || 'null') || { fontSize: 16, fontFamily: 'system', letterSpacing: 'normal', lineHeight: 'normal', zoom: 100, highContrast: false, readingMask: false };
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-header"><h3>Display Settings</h3></div>
+      <div class="card-body">
+        <div class="form-group">
+          <label>Font Size</label>
+          <select id="ds-fontsize">
+            ${[10,11,12,13,14,15,16,17,18,20,22,24].map(s => `<option value="${s}" ${ds.fontSize===s?'selected':''}>${s}px</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Font Family</label>
+          <select id="ds-fontfamily">
+            <option value="system" ${ds.fontFamily==='system'?'selected':''}>System Default</option>
+            <option value="dyslexic" ${ds.fontFamily==='dyslexic'?'selected':''}>OpenDyslexic</option>
+            <option value="atkinson" ${ds.fontFamily==='atkinson'?'selected':''}>Atkinson Hyperlegible</option>
+            <option value="mono" ${ds.fontFamily==='mono'?'selected':''}>Monospace</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Letter Spacing</label>
+          <select id="ds-spacing">
+            <option value="normal" ${ds.letterSpacing==='normal'?'selected':''}>Normal</option>
+            <option value="wide" ${ds.letterSpacing==='wide'?'selected':''}>Wide (+0.5px)</option>
+            <option value="extrawide" ${ds.letterSpacing==='extrawide'?'selected':''}>Extra Wide (+1px)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Line Height</label>
+          <select id="ds-lineheight">
+            <option value="compact" ${ds.lineHeight==='compact'?'selected':''}>Compact (1.3)</option>
+            <option value="normal" ${ds.lineHeight==='normal'?'selected':''}>Normal (1.5)</option>
+            <option value="relaxed" ${ds.lineHeight==='relaxed'?'selected':''}>Relaxed (1.8)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Zoom</label>
+          <select id="ds-zoom">
+            ${[75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150].map(z => `<option value="${z}" ${ds.zoom===z?'selected':''}>${z}%</option>`).join('')}
+          </select>
+        </div>
+
+        <div style="display:flex;gap:var(--sp-4);margin-top:var(--sp-4);">
+          <button class="btn btn-primary" id="ds-save">Save Display Settings</button>
+          <button class="btn btn-ghost" id="ds-reset">Reset to Defaults</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  initCustomDropdowns(el);
+
+  document.getElementById('ds-save').addEventListener('click', () => {
+    const s = {
+      fontSize: parseInt(document.getElementById('ds-fontsize').value),
+      fontFamily: document.getElementById('ds-fontfamily').value,
+      letterSpacing: document.getElementById('ds-spacing').value,
+      lineHeight: document.getElementById('ds-lineheight').value,
+      zoom: parseInt(document.getElementById('ds-zoom').value),
+      highContrast: ds.highContrast,
+      readingMask: ds.readingMask
+    };
+    saveDisplaySettings(s);
+    showToast('Display settings saved', 'success');
+  });
+
+  document.getElementById('ds-reset').addEventListener('click', () => {
+    saveDisplaySettings(displayDefaults);
+    showToast('Display settings reset', 'success');
+    renderSettingsDisplay(el);
+  });
+}
+
+function renderSettingsAccessibility(el) {
+  const ds = JSON.parse(localStorage.getItem('cl_display') || 'null') || displayDefaults;
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-header"><h3>Accessibility</h3></div>
+      <div class="card-body">
+        <div style="margin-bottom:var(--sp-5);">
+          <div class="toggle-wrap" id="hc-toggle">
+            <div class="toggle ${ds.highContrast?'active':''}"></div>
+            <div>
+              <div style="font-weight:var(--fw-semibold);">High Contrast Mode</div>
+              <div style="font-size:var(--font-size-xs);color:var(--clr-text-muted);">Increase text and border contrast for better readability</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:var(--sp-5);">
+          <div class="toggle-wrap" id="rm-toggle">
+            <div class="toggle ${ds.readingMask?'active':''}"></div>
+            <div>
+              <div style="font-weight:var(--fw-semibold);">Reading Mask</div>
+              <div style="font-size:var(--font-size-xs);color:var(--clr-text-muted);">Dims the screen except a band around your cursor to reduce visual noise</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('hc-toggle').addEventListener('click', () => {
+    ds.highContrast = !ds.highContrast;
+    saveDisplaySettings(ds);
+    renderSettingsAccessibility(el);
+    showToast(ds.highContrast ? 'High contrast enabled' : 'High contrast disabled', 'info');
+  });
+
+  document.getElementById('rm-toggle').addEventListener('click', () => {
+    ds.readingMask = !ds.readingMask;
+    saveDisplaySettings(ds);
+    renderSettingsAccessibility(el);
+    showToast(ds.readingMask ? 'Reading mask enabled' : 'Reading mask disabled', 'info');
+  });
+}
+
+function renderSettingsAbout(el) {
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-header"><h3>About Case Ledger</h3></div>
+      <div class="card-body">
+        <div style="text-align:center;padding:var(--sp-6) 0;">
+          <div style="font-size:48px;margin-bottom:var(--sp-3);">${icon('scales',48)}</div>
+          <h2 style="font-size:var(--font-size-2xl);margin-bottom:var(--sp-1);">Case Ledger</h2>
+          <p style="color:var(--clr-accent);font-size:var(--font-size-sm);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:var(--sp-4);">Legal Firm CRM</p>
+          <p style="color:var(--clr-text-secondary);font-size:var(--font-size-sm);max-width:500px;margin:0 auto var(--sp-6);">A comprehensive single-page application for managing legal cases, clients, attorneys, court schedules, and billing. Built with vanilla HTML, CSS, and JavaScript.</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);max-width:500px;margin:0 auto;">
+          <div class="detail-field"><div class="field-label">Version</div><div class="field-value">2.0.0</div></div>
+          <div class="detail-field"><div class="field-label">Build Date</div><div class="field-value">May 2026</div></div>
+          <div class="detail-field"><div class="field-label">Backend</div><div class="field-value">Node.js + Express</div></div>
+          <div class="detail-field"><div class="field-label">Real-time</div><div class="field-value">WebSocket (ws)</div></div>
+          <div class="detail-field"><div class="field-label">Frontend</div><div class="field-value">Vanilla JS SPA</div></div>
+          <div class="detail-field"><div class="field-label">Data Storage</div><div class="field-value">In-Memory</div></div>
+          <div class="detail-field"><div class="field-label">Entities</div><div class="field-value">5 (Cases, Clients, Attorneys, Court Dates, Billing)</div></div>
+          <div class="detail-field"><div class="field-label">Language</div><div class="field-value">English</div></div>
+        </div>
+
+        <div style="text-align:center;margin-top:var(--sp-6);padding-top:var(--sp-4);border-top:1px solid var(--clr-border);">
+          <h4 style="margin-bottom:var(--sp-3);">Features</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:center;font-size:var(--font-size-xs);">
+            ${['Full CRUD','Real-time Updates','Dark Mode','Responsive','Accessibility','Reading Mask','High Contrast','Font Controls','Keyboard Navigation','ARIA Landmarks','Search','Filtering','Sorting','Pagination','Form Validation','Toast Notifications','Confirm Dialogs'].map(f => `<span class="badge badge-active">${f}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STEP 7: ACCESSIBILITY / KEYBOARD / FOCUS MANAGEMENT
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+// Cmd/Ctrl+K → focus global search
+document.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    const search = document.getElementById('global-search');
+    if (search) { search.focus(); search.select(); }
+  }
+});
+
+// Escape key handling — close modal or confirm dialog
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const confirm = document.getElementById('confirm-overlay');
+    if (confirm.classList.contains('active')) {
+      confirm.classList.remove('active');
+      return;
+    }
+    const modal = document.getElementById('modal-overlay');
+    if (modal.classList.contains('active')) {
+      closeModal();
+      return;
+    }
+  }
+});
+
+// Focus trap inside modal — Tab/Shift+Tab stay within modal
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  const modal = document.getElementById('modal-overlay');
+  if (!modal.classList.contains('active')) return;
+
+  const focusable = modal.querySelectorAll(
+    'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  );
+  if (focusable.length === 0) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (e.shiftKey) {
+    if (document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else {
+    if (document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+// Table keyboard navigation — arrow keys to move between rows, Enter to click
+document.addEventListener('keydown', (e) => {
+  if (!['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
+  const activeRow = document.activeElement?.closest('tr');
+  if (!activeRow) return;
+  const tbody = activeRow.closest('tbody');
+  if (!tbody) return;
+
+  const rows = Array.from(tbody.querySelectorAll('tr.clickable, tr[tabindex]'));
+  const idx = rows.indexOf(activeRow);
+  if (idx === -1) return;
+
+  if (e.key === 'ArrowDown' && idx < rows.length - 1) {
+    e.preventDefault();
+    rows[idx + 1].focus();
+  } else if (e.key === 'ArrowUp' && idx > 0) {
+    e.preventDefault();
+    rows[idx - 1].focus();
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    activeRow.click();
+  }
+});
+
+// Auto-detect scrollable tables and add indicator class
+function detectTableScroll() {
+  document.querySelectorAll('.tbl-wrap').forEach(wrap => {
+    wrap.classList.toggle('has-scroll', wrap.scrollWidth > wrap.clientWidth + 2);
+  });
+}
+window.addEventListener('resize', detectTableScroll);
+
+// Observe content changes for table scroll detection
+const _contentObserver = new MutationObserver(() => {
+  requestAnimationFrame(detectTableScroll);
+  // Add tabindex to clickable table rows for keyboard nav
+  document.querySelectorAll('.tbl tbody tr.clickable').forEach((tr, i) => {
+    if (!tr.hasAttribute('tabindex')) tr.setAttribute('tabindex', '0');
+  });
+});
+_contentObserver.observe(document.getElementById('content'), { childList: true, subtree: true });
+
+// Focus management: scroll to top and focus main on route change
+const _origLoadRoute = loadCurrentRoute;
+// (Route change is already announced via announce() inside loadCurrentRoute)
+
+// Skip link: update for i18n
+function updateSkipLink() {
+  const skipLink = document.getElementById('skip-link');
+  if (skipLink) skipLink.textContent = t('skipToContent');
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LANDING PAGE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+async function handleLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errEl = document.getElementById('login-error');
+  const btn = document.getElementById('login-btn');
+  errEl.textContent = '';
+
+  if (!email) { errEl.textContent = 'Please enter your email address.'; return; }
+  if (!password) { errEl.textContent = 'Please enter your password.'; return; }
+
+  btn.disabled = true;
+  btn.querySelector('.om-dropdown-text, span');
+  const origHTML = btn.innerHTML;
+  btn.innerHTML = '<span>Signing in…</span>';
+
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      errEl.textContent = data.error || 'Invalid credentials.';
+      btn.innerHTML = origHTML;
+      btn.disabled = false;
+      return;
+    }
+    sessionStorage.setItem('cl_user', JSON.stringify(data.user));
+    enterApp();
+  } catch (e) {
+    errEl.textContent = 'Connection error. Please try again.';
+    btn.innerHTML = origHTML;
+    btn.disabled = false;
+  }
+}
+
+function enterApp() {
+  document.getElementById('landing-page').style.display = 'none';
+  document.getElementById('app-root').style.display = '';
+  populateAvatar();
+  location.hash = '#/dashboard';
+}
+
+function populateAvatar() {
+  const raw = sessionStorage.getItem('cl_user');
+  if (!raw) return;
+  const u = JSON.parse(raw);
+  const ini = ((u.firstName?.[0] || '') + (u.lastName?.[0] || '')).toUpperCase();
+  document.getElementById('avatar-initials').textContent = ini;
+  document.getElementById('dropdown-avatar-initials').textContent = ini;
+  document.getElementById('dropdown-user-name').textContent = `${u.firstName} ${u.lastName}`;
+  document.getElementById('dropdown-user-email').textContent = u.email;
+}
+
+// Avatar dropdown toggle
+document.getElementById('topbar-avatar').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const dd = document.getElementById('avatar-dropdown');
+  const btn = document.getElementById('topbar-avatar');
+  const isOpen = dd.classList.toggle('open');
+  btn.setAttribute('aria-expanded', isOpen);
+});
+document.addEventListener('click', (e) => {
+  const wrap = document.getElementById('avatar-wrap');
+  if (wrap && !wrap.contains(e.target)) {
+    document.getElementById('avatar-dropdown').classList.remove('open');
+    document.getElementById('topbar-avatar').setAttribute('aria-expanded', 'false');
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.getElementById('avatar-dropdown').classList.remove('open');
+    document.getElementById('topbar-avatar').setAttribute('aria-expanded', 'false');
+  }
+});
+
+// Sign out
+document.getElementById('btn-signout').addEventListener('click', () => {
+  document.getElementById('avatar-dropdown').classList.remove('open');
+  confirmDialog('Sign Out', 'Are you sure you want to sign out?', () => {
+    showLanding();
+    location.hash = '';
+  }, 'Sign Out');
+});
+
+function showLanding() {
+  document.getElementById('landing-page').style.display = '';
+  document.getElementById('app-root').style.display = 'none';
+  sessionStorage.removeItem('cl_user');
+}
+
+function isAppRoute() {
+  const h = location.hash.replace(/^#\/?/, '');
+  return h && h !== 'landing' && !h.startsWith('features') && !h.startsWith('workflow') && !h.startsWith('stats');
+}
+
+(async function init() {
+  loadTheme();
+  applyI18n();
+  updateSkipLink();
+  connectWS();
+  await refreshLookups();
+
+  // Allow Enter key to submit login form
+  document.getElementById('login-password').addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+  document.getElementById('login-email').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('login-password').focus(); });
+
+  if (isAppRoute() && sessionStorage.getItem('cl_user')) {
+    document.getElementById('landing-page').style.display = 'none';
+    document.getElementById('app-root').style.display = '';
+    populateAvatar();
+    loadCurrentRoute();
+  } else if (isAppRoute()) {
+    // Not logged in — show landing
+    showLanding();
+  } else {
+    showLanding();
+  }
+
+  window.addEventListener('hashchange', () => {
+    if (isAppRoute() && sessionStorage.getItem('cl_user')) {
+      document.getElementById('landing-page').style.display = 'none';
+      document.getElementById('app-root').style.display = '';
+      loadCurrentRoute();
+    } else if (isAppRoute()) {
+      showLanding();
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
